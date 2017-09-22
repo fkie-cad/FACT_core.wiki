@@ -9,9 +9,9 @@ The following figures explain the workflow concept of FACT and should help to un
 The first figure shows the initial analysis.
 The second figure visualizes the compare feature.
 Thereby compares can just be done on samples that have been unpacked and analyzed before.
-    
-![faf inital analysis](img/faf_concept.png)
-![faf compare](img/faf_concept_compare.png) 
+
+[[https://github.com/fkie-cad/FACT_core/blob/master/doc/fact_concept.png|alt=fact initial analysis]]
+[[https://github.com/fkie-cad/FACT_core/blob/master/doc/fact_concept_compare.png|alt=fact compare]] 
 
 As you can see, there are three types of plug-ins:
  * unpacker
