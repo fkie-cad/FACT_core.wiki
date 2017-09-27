@@ -10,8 +10,8 @@ The first figure shows the initial analysis.
 The second figure visualizes the compare feature.
 Thereby compares can just be done on samples that have been unpacked and analyzed before.
 
-[[https://github.com/fkie-cad/FACT_core/blob/master/doc/fact_concept.png|alt=fact initial analysis]]
-[[https://github.com/fkie-cad/FACT_core/blob/master/doc/fact_concept_compare.png|alt=fact compare]] 
+[[https://github.com/fkie-cad/FACT_core/blob/master/docs/fact_concept.png|alt=fact initial analysis]]
+[[https://github.com/fkie-cad/FACT_core/blob/master/docs/fact_concept_compare.png|alt=fact compare]] 
 
 As you can see, there are three types of plug-ins:
  * unpacker
