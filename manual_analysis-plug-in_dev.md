@@ -189,4 +189,7 @@ class AnalysisPlugin(YaraBasePlugin):
     DEPENDENCYS = [LIST_OF_PLUG-IN_NAMES_THAT_THIS_PLUGIN_RELYS ON]
     VERSION = "x.x"
     FILE = __file__
+
+    def __init__(self, plugin_adminstrator, config=None, recursive=True):
+        super().__init__(plugin_adminstrator, config=config, recursive=recursive, plugin_path=__file__)
 ``` 
