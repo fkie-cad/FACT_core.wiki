@@ -2,8 +2,8 @@
 
 ## Intro
 FACT can be extended easily via plug-ins.
-Additionally a [REST-API](rest/main) is available to connect external tools.
-Thereby almost all features of the web-interface are available via [REST](rest/main) as well.
+Additionally a [REST-API](rest-documentation) is available to connect external tools.
+Thereby almost all features of the web-interface are available via [REST](rest-documentation) as well.
 
 The following figures explain the workflow concept of FACT and should help to understand the overall concepts.
 The first figure shows the initial analysis.
@@ -21,8 +21,8 @@ As you can see, there are three types of plug-ins:
  The following manuals explain how to write these plug-ins.
  
 ## Manuals
- * [Analysis Plug-In Development Guide](manual/analysis_plug-in)
- * [Unpacker Plug-In Development Guide](manual/unpacker_plug-in)
- * [Compare Plug-In Development Guide](manual/compare_plug-in)
- * [REST Documentation](rest/main)
+ * [Analysis Plug-In Development Guide](analysis-plugin-development)
+ * [Unpacker Plug-In Development Guide](unpacker-plugin-development)
+ * [Compare Plug-In Development Guide](compare-plugin-development)
+ * [REST Documentation](rest-documentation)
 
