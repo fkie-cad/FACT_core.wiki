@@ -4,11 +4,11 @@
 :no_entry_sign: **Caution**: Binary data must be *base64* encoded.
 
 ## Index
-1. [Upload](1-upload)
-2. [Download](2-download)
-3. [Analysis](3-analysis)
-4. [Compare](4-compare)
-5. [Search](5-search)
+1. [Upload](#1-upload)
+2. [Download](#2-download)
+3. [Analysis](#3-analysis)
+4. [Compare](#4-compare)
+5. [Search](#5-search)
 
 ## 1. Upload
 Upload a firmware.  
