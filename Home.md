@@ -18,9 +18,22 @@ As you can see, there are three types of plug-ins (orange boxes):
  * [analysis](analysis-plugin-development)
  * [compare](compare-plugin-development)
 
- The following manuals explain how to write these plug-ins.
+The following manuals explain how to write these plug-ins.
  
 ## Manuals
+:exclamation: Before you start developing your own plug-ins, have a look at our [coding guidlines](coding-guidelines).  
+:question: If you have any questions or problems regarding plug-in development, do not hesitate to [ask](https://github.com/fkie-cad/FACT_core/issues/new).
+
+You can develop your plug-in in your own repository under your favorite license.
+It can be added to a local FACT installation as git submodule:
+
+```sh
+git submodule add https://github.com/YOUR_REPO_PATH.git src/plugins/[anlysis|unpacker|compare]/NAME_OF_YOUR_PLUG-IN
+```
+
+:memo: If you developed a plug-in please tell us about it.
+We are going to provide a list of all available plug-ins. 
+
  * [Analysis Plug-In Development Guide](analysis-plugin-development)
  * [Compare Plug-In Development Guide](compare-plugin-development)
  * [Unpacker Plug-In Development Guide](unpacker-plugin-development)
