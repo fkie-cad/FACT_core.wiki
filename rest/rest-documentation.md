@@ -1,9 +1,18 @@
-# FAF - REST API
+# FACT - REST API
 
 :no_entry_sign: **Caution**: All data must be sent to the server as `application/json`.  
 :no_entry_sign: **Caution**: Binary data must be *base64* encoded.
 
-## Firmware Upload
+## Index
+1. [Upload](1-upload)
+2. [Download](2-download)
+3. [Analysis](3-analysis)
+4. [Compare](4-compare)
+5. [Search](5-search)
+
+## 1. Upload
+Upload a firmware.  
+
 **URL:** /rest/upload  
 **Method:** PUT  
 **Request:** json 
@@ -35,7 +44,9 @@
 curl http://localhost:5000/rest/upload  -X PUT -H "Content-Type: application/json" -d '{"vendor": "AVM", "device_class": "Router", "file_name": "rest_test.txt", "requested_analysis_systems": ["file_type", "file_hashes"], "binary": "dGVzdDEyMzQgdGhpcyBpcyBzb21lIHRlc3QgZmlsZQ==", "device_name": "rest_test", "firmware_version": "1", "release_date": "2011-01-01"}'
 ```
 
-## RAW File Download
+## 2. Download
+
+### RAW File Download
 **URL:** /rest/download   
 **Method:** GET  
 **Request:** json  
@@ -57,7 +68,9 @@ curl http://localhost:5000/rest/upload  -X PUT -H "Content-Type: application/jso
 curl http://localhost:5000/rest/download -X GET -H "Content-Type: application/json" -d '{"uid": "ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31"}'
 ```
 
-## Analysis Result Download
+## 3. Analysis
+
+### Analysis Result Download
 **URL:** /rest/analysis  
 **Method:** GET  
 **Request:** json  
@@ -95,11 +108,13 @@ curl http://localhost:5000/rest/download -X GET -H "Content-Type: application/js
 curl http://localhost:5000/rest/analysis -X GET -H "Content-Type: application/json" -d '{"uid": "ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31"}'
 ```
 
-## Extended Analysis Result Download
+### Extended Analysis Result Download
 Equal to "Analysis Result Download" but includes file meta and summaries.  
 **URL:** /rest/extended_analysis  
 
-## Request Compare
+## 4. Compare
+
+### Request Compare
 **URL:** /rest/compare  
 **Method:** PUT  
 **Request:** json  
@@ -121,7 +136,7 @@ Equal to "Analysis Result Download" but includes file meta and summaries.
 curl http://localhost:5000/rest/compare -X PUT -H "Content-Type: application/json" -d '{"uid_list": ["2d63c2bcc2a9e1618c79310fdd2b77a83600a499f77c809a535e045aa499b169_42659840", ...], "redo": false}'
 ```
 
-## Compare Result Download
+### Compare Result Download
 **URL:** /rest/compare  
 **Method:** GET  
 **Request:** json  
@@ -154,7 +169,7 @@ Response is http-code 400 or 404 on error.
 curl http://localhost:5000/rest/compare -X GET -H "Content-Type: application/json" -d '{"uid_list": ["2d63c2bcc2a9e1618c79310fdd2b77a83600a499f77c809a535e045aa499b169_42659840", ...], "redo": false}'
 ```
 
-## Search Database
+## 5. Search
 **URL:** /rest/search   
 **Method:** GET  
 **Request:** url
