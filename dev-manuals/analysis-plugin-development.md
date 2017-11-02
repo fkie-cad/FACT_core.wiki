@@ -131,7 +131,7 @@ Since analysis plug-ins use a complex multithreading aprroach, you might want to
 The AnalysisPluginTest class used by the template handles all the multithreadding stuff and checks some general stuff (e.g. plugin registration success).
 
 ```python
-from tests.analysis_plugin_test_class import AnalysisPluginTest
+from test.unit.analysis.analysis_plugin_test_class import AnalysisPluginTest
  
 from ..code.YOUR_PLUGIN import AnalysisPlugin
  
