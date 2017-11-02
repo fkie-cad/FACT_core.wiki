@@ -1,20 +1,21 @@
 # FACT - REST API
 
 :no_entry_sign: **Caution**: The API is subject to change. This document is updated regularly but differences might still exist.
+
 :no_entry_sign: **Caution**: All data must be sent to the server as `application/json`.  
+
 :no_entry_sign: **Caution**: Binary data must be *base64* encoded.
 
 ## Index
-1. [Upload](#1-upload)
-2. [Download](#2-download)
-3. [Analysis](#3-analysis)
-4. [Compare](#4-compare)
-5. [Search](#5-search)
+1. [Firmware](#1-firmware)
+2. [FileObject](#2-file_object)
+3. [Compare](#3-compare)
+4. [Binary](#4-binary)
 
 In accordance to best practices in HTTP API design, the **FACT** REST API has recently been changed to be more streamlined, partly by reducing the number of endpoints to four: _/firmware_, _/file_objects_, _/binary_ and _/compare_.
-The _firmware_ and _file_object_ endpoints support a common set of parameters: _query_, _skip_ and _limit_.
+The _firmware_ and _file_object_ endpoints support a common set of parameters: _query_, _offset_ and _limit_.
 * _query_ offers a way of subsetting the requested resources, analogous to the Web-UIs advanced search.
-* _skip_ and _limit_ can be used for paging. ?skip=100&limit=10 will give results 101 to 110 for the given request.
+* _offset_ and _limit_ can be used for paging. ?skip=100&limit=10 will give results 101 to 110 for the given request.
 
 ## /rest/firmware[/uid]
 Upload a firmware and query the firmware database.
@@ -57,7 +58,50 @@ curl http://localhost:5000/rest/firmware -X PUT -H "Content-Type: application/js
 ```
 
 ### GET
-TBD
+
+Either request a single firmware by supplying the /[uid] parameter in the URL or browse the complete firmware database. For the latter use query, offset and limit to reduce the number of results.
+
+If a single firmware is requested, the result is of the form:
+
+```python
+{
+    "firmware": <json_document>,  # meta data and analysis results for the requested firmware
+    "status": 0,                  # 0 for success, 1 for an error
+    "request_resource": "/rest/firmware",
+    "timestamp": <integer>,       # linux timestamp of request
+    "request": {
+        "uid": <string>    # the requested uid
+    }
+}
+```
+
+Requests on the complete database are responded similar:
+
+```python
+{
+    "uids": <list>,               # list of uids for firmwares that match the request
+    "status": 0,                  # 0 for success, 1 for an error
+    "request_resource": "/rest/firmware",
+    "timestamp": <integer>,       # linux timestamp of request
+    "request": {
+        "offset": <integer>,      # 0 if not used  
+        "limit": <integer>,       # 0 if not used
+        "query": <json_document>  # empty if not used 
+    }
+}
+```
+
+In case of an error, the _uids_ or _firmware_ field respectively will be replaced again by an _error\_message_ field.
+
+**Curl Sample:** (Muliple firmwares)
+```bash
+curl 'http://localhost:5000/rest/firmware?limit=3&offset=5' -X GET -G --data-urlencode 'query={"device_class": "Router"}'
+```
+
+**Curl Sample:** (Single firmware)
+```bash
+curl 'http://localhost:5000/rest/firmware/e692eca8505b0f4a3572d4d42940c6d5706b8aabec6ad1914bd4d733be9dfecf_25221120' -X GET
+```
 
 ## 2. Download
 
