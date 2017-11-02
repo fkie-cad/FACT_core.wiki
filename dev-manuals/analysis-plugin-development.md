@@ -141,6 +141,7 @@ class test_analysis_plugin_YOUR_PLUGIN_NAME(AnalysisPluginTest):
     PLUGIN_NAME = "YOUR_PLUGIN_NAME"
  
     def setUp(self):
+        super().setUp()
         config = self.init_basic_config()
         # additional config can go here
         # additional setup can go here
