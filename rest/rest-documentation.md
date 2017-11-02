@@ -8,12 +8,12 @@
 
 ## Index
 1. [Firmware](#1-firmware)
-2. [FileObject](#2-file_object)
+2. [FileObject](#2-file\_object)
 3. [Compare](#3-compare)
 4. [Binary](#4-binary)
 
-In accordance to best practices in HTTP API design, the **FACT** REST API has recently been changed to be more streamlined, partly by reducing the number of endpoints to four: _/firmware_, _/file_objects_, _/binary_ and _/compare_.
-The _firmware_ and _file_object_ endpoints support a common set of parameters: _query_, _offset_ and _limit_.
+In accordance to best practices in HTTP API design, the **FACT** REST API has recently been changed to be more streamlined, partly by reducing the number of endpoints to four: _/firmware_, _/file\_objects_, _/binary_ and _/compare_.
+The _firmware_ and _file\_object_ endpoints support a common set of parameters: _query_, _offset_ and _limit_.
 * _query_ offers a way of subsetting the requested resources, analogous to the Web-UIs advanced search.
 * _offset_ and _limit_ can be used for paging. ?skip=100&limit=10 will give results 101 to 110 for the given request.
 
@@ -93,38 +93,34 @@ Requests on the complete database are responded similar:
 
 In case of an error, the _uids_ or _firmware_ field respectively will be replaced again by an _error\_message_ field.
 
-**Curl Sample:** (Muliple firmwares)
+**Curl Sample:** (Multiple Firmware objects)
 ```bash
 curl 'http://localhost:5000/rest/firmware?limit=3&offset=5' -X GET -G --data-urlencode 'query={"device_class": "Router"}'
 ```
 
-**Curl Sample:** (Single firmware)
+**Curl Sample:** (Single Firmware)
 ```bash
 curl 'http://localhost:5000/rest/firmware/e692eca8505b0f4a3572d4d42940c6d5706b8aabec6ad1914bd4d733be9dfecf_25221120' -X GET
 ```
 
-## 2. Download
+## /rest/file\_object[/uid]
 
-### RAW File Download
-**URL:** /rest/download   
-**Method:** GET  
-**Request:** json  
-```python
-{
-    "uid":  <string>
-}
-```
-**Response:** json  
-```python
-{
-    "binary": <string(base64)>,
-    "file_name": <string>,
-    "SHA256": <string>
-}
-```  
-**Curl Sample:**
+Browse the database file objects or request specific file.
+
+### GET  
+
+The /file\_object endpoint works exactly like the GET part of the /firmware endpoint. It allows requesting a specific FileObject by providing the [uid] parameter in the URL as well as browsing the database by applying _query_, _limit_ and _offset_.
+
+For possible responses see the /firmware enpoint. The only difference is that the _firmware_ field in the single response is called _file\_object_ instead.
+
+**Curl Sample:** (Multiple FileObjects)
 ```bash
-curl http://localhost:5000/rest/download -X GET -H "Content-Type: application/json" -d '{"uid": "ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31"}'
+curl 'http://localhost:5000/rest/file_object?limit=100' -G --data-urlencode 'query={"size": 512}' -X GET
+```
+
+**Curl Sample:** (Single FileObject)
+```bash
+curl 'http://localhost:5000/rest/file_object/6afa145520c15df916818997fd87202e8472141bb2ecf4869710cb026f15f9f8_28' -X GET
 ```
 
 ## 3. Analysis
