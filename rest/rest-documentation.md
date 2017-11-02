@@ -1,5 +1,6 @@
 # FACT - REST API
 
+:no_entry_sign: **Caution**: The API is subject to change. This document is updated regularly but differences might still exist.
 :no_entry_sign: **Caution**: All data must be sent to the server as `application/json`.  
 :no_entry_sign: **Caution**: Binary data must be *base64* encoded.
 
@@ -10,39 +11,53 @@
 4. [Compare](#4-compare)
 5. [Search](#5-search)
 
-## 1. Upload
-Upload a firmware.  
+In accordance to best practices in HTTP API design, the **FACT** REST API has recently been changed to be more streamlined, partly by reducing the number of endpoints to four: _/firmware_, _/file_objects_, _/binary_ and _/compare_.
+The _firmware_ and _file_object_ endpoints support a common set of parameters: _query_, _skip_ and _limit_.
+* _query_ offers a way of subsetting the requested resources, analogous to the Web-UIs advanced search.
+* _skip_ and _limit_ can be used for paging. ?skip=100&limit=10 will give results 101 to 110 for the given request.
 
-**URL:** /rest/upload  
-**Method:** PUT  
-**Request:** json 
+## /rest/firmware[/uid]
+Upload a firmware and query the firmware database.
 
-```python
-{
-  'device_name': <string>,
-  'device_class': <string>,
-  'file_name': <string>,
-  'firmware_version': <string>,
-  'vendor': <string>,
-  'release_date': <string>,
-  'requested_analysis_systems': <list>,
-  'binary': <string(base64)>
-}
-```
+### PUT
 
-**Response:** json
+Post without further parameters. The HTTP body shall contain a json document of the following structure:
 
 ```python
 {
-    'status': 1,    # status: 0 = success;  1 = error
-    'uid': None     # unique identifier of the uploaded firmware or None if an error occured
-    'error': "file_name not found"  # error message (only present if an error occurred)
+  "device_name": <string>,
+  "device_class": <string>,
+  "file_name": <string>,
+  "firmware_version": <string>,
+  "vendor": <string>,
+  "release_date": <string>,
+  "requested_analysis_systems": <list>,
+  "binary": <string(base64)>
 }
 ```
+
+Note again, that the binary has to be a base64 string representing the raw binary you want to submit.
+The response, also a json document is of the form:
+
+```python
+{
+    "uid": <string>,            # new unique identifier for uploaded firmware
+    "status": 0,                # 0 for success, 1 for an error
+    "request_resource": "/rest/firmware",
+    "timestamp": <integer>,     # linux timestamp of request
+    "request": <json_document>  # the input document
+}
+```
+
+in case of an error, the _uid_ will not be present, instead an _error\_message_ will be given. Also the status field will be 1.
+
 **Curl Sample:**
 ```bash
-curl http://localhost:5000/rest/upload  -X PUT -H "Content-Type: application/json" -d '{"vendor": "AVM", "device_class": "Router", "file_name": "rest_test.txt", "requested_analysis_systems": ["file_type", "file_hashes"], "binary": "dGVzdDEyMzQgdGhpcyBpcyBzb21lIHRlc3QgZmlsZQ==", "device_name": "rest_test", "firmware_version": "1", "release_date": "2011-01-01"}'
+curl http://localhost:5000/rest/firmware -X PUT -H "Content-Type: application/json" -d '{"vendor": "AVM", "device_class": "Router", "file_name": "rest_test.txt", "requested_analysis_systems": ["file_type", "file_hashes"], "binary": "dGVzdDEyMzQgdGhpcyBpcyBzb21lIHRlc3QgZmlsZQ==", "device_name": "rest_test", "firmware_version": "1", "release_date": "2011-01-01"}'
 ```
+
+### GET
+TBD
 
 ## 2. Download
 
