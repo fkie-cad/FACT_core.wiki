@@ -167,38 +167,28 @@ curl 'http://localhost:5000/rest/compare/6a4cba6f73a25f179e4d42460e9383ba499f93e
 
 ## /rest/binary/\<uid\>
 
-### POST
+Request the binary of a given Firmware or FileObject.
+
+### GET
+
+Request a binary by providing the uid of the corresponding object in the URL.
+The response contains the binary in base64 encoding as well as the SHA-256 sum of the binary as checksum and the original name of the file:
 
 ```python
-{
-    "uid":  <string>
+{  
+    "SHA256": <string>,     # SHA-256 checksum of raw binary (not of base64 encoding)
+    "binary": <string>,     # base64 representation of the binary
+    "file_name": <string>,  # original name of the downloaded file
+    "request":{  
+        "uid": <string>     # the requested uid
+    },
+    "request_resource": "/rest/binary",
+    "status": 0,            # 0 for success, 1 for an error
+    "timestamp": <integer>  # linux timestamp of request
 }
 ```
-**Response:** json  (Example)
-```python
-{
-    "unpacker": {
-        "number_of_unpacked_files": 1,
-        "plugin_used": "PaTool"
-    },
-    "file_hashes": {
-        "whirlpool":  [...],
-        "sha512": [...],
-        "md5": "b9b55caff52e4eea0b26cf059b362791",
-        "sha256": "5e0846c46ecd072e976da50a57727552c7db15daa68f280bb8e2e28b096e6939",
-        "sha1": "0a5828498090058bb65622d349957d2339815c66",
-        "ssdeep": "98304:B0zqN0VQuHlEuEQFvYDGDIGwWySi+H4OgfRjTwV5vloknUTx:HN0VQ+Rvp0JBaoRitnUl",
-        "ripemd160": "9cbbd8876738646dafa6694dc574c9236c9ebf18"
-    },
-    "file_type": {
-        "full": "Zip archive data, at least v2.0 to extract",
-        "mime": "application/zip"
-    }
-}
-```  
-:no_entry_sign: **Caution**: Result does not include summaries! If you need summaries, use "Extended Analysis Result Download".
-  
+
 **Curl Sample:**
 ```bash
-curl http://localhost:5000/rest/analysis -X GET -H "Content-Type: application/json" -d '{"uid": "ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31"}'
+curl http://localhost:5000/rest/binary/ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31 -X GET
 ```
