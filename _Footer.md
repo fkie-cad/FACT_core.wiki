@@ -1,0 +1,1 @@
+<img src="https://github.com/fkie-cad/FACT_core/blob/master/src/web_interface/static/fact_button.svg" alt="FACT button" align="center" />
