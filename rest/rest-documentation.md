@@ -7,17 +7,17 @@
 :no_entry_sign: **Caution**: Binary data must be *base64* encoded.
 
 ## Index
-1. [Firmware](#1-firmware)
-2. [FileObject](#2-file\_object)
-3. [Compare](#3-compare)
-4. [Binary](#4-binary)
+1. [Firmware](#restfirmwareuid)
+2. [FileObject](#restfile_objectuid)
+3. [Compare](#restcomparecompare_id)
+4. [Binary](#restbinaryuid)
 
 In accordance to best practices in HTTP API design, the **FACT** REST API has recently been changed to be more streamlined, partly by reducing the number of endpoints to four: _/firmware_, _/file\_objects_, _/binary_ and _/compare_.
 The _firmware_ and _file\_object_ endpoints support a common set of parameters: _query_, _offset_ and _limit_.
 * _query_ offers a way of subsetting the requested resources, analogous to the Web-UIs advanced search.
 * _offset_ and _limit_ can be used for paging. ?skip=100&limit=10 will give results 101 to 110 for the given request.
 
-## /rest/firmware[/uid]
+## /rest/firmware[/\<uid\>]
 Upload a firmware and query the firmware database.
 
 ### PUT
@@ -103,7 +103,7 @@ curl 'http://localhost:5000/rest/firmware?limit=3&offset=5' -X GET -G --data-url
 curl 'http://localhost:5000/rest/firmware/e692eca8505b0f4a3572d4d42940c6d5706b8aabec6ad1914bd4d733be9dfecf_25221120' -X GET
 ```
 
-## /rest/file\_object[/uid]
+## /rest/file\_object[/\<uid\>]
 
 Browse the database file objects or request specific file.
 
@@ -123,12 +123,64 @@ curl 'http://localhost:5000/rest/file_object?limit=100' -G --data-urlencode 'que
 curl 'http://localhost:5000/rest/file_object/6afa145520c15df916818997fd87202e8472141bb2ecf4869710cb026f15f9f8_28' -X GET
 ```
 
-## 3. Analysis
+## /rest/compare[/\<compare\_id\>]
 
-### Analysis Result Download
-**URL:** /rest/analysis  
-**Method:** GET  
-**Request:** json  
+### POST
+
+```python
+{
+    "uid_list":  <list>,
+    "redo":  <Boolean>  # optional; if set to 'True' the comparison is executed, irrespective of whether the files were already compared
+}
+```
+
+```python
+{
+   'status':  <Integer>,  # status: 0 = success; 1 = error
+   'message':  <String>   # error message on error
+}
+```  
+
+**Curl Sample:**
+```bash
+curl http://localhost:5000/rest/compare -X PUT -H "Content-Type: application/json" -d '{"uid_list": ["2d63c2bcc2a9e1618c79310fdd2b77a83600a499f77c809a535e045aa499b169_42659840", ...], "redo": false}'
+```
+
+### GET
+
+```python
+{
+    "uid_list":  <list>,
+}
+```
+
+```python
+{
+    "general": {
+        "version": <dict with uid as keys and version as values>,
+        "virtual_file_path": <dict with uid as keys and virtual file path list as values>,
+        "hid": <dict>,  # keys: uids, values: hids,
+        "device_name": <dict>,  # keys: uids, values: device names
+        "release_date": <dict>,  # keys: uids, values: release dates (strings "YYYY-MM-DD")
+        "device_class": <dict>,  # keys: uids, values: device name classes
+        "number_of_files": <dict>,  # keys: uids, values: number of included files (int)
+        "size": <dict>,  # keys: uids, values: file size in bytes
+        "vendor": <dict>  # keys: uids, values: vendor names
+    },
+    "_id": <string>,  # the id is a string composed of the sorted uids split by semicolons
+    "plugins": <dict with plugins as keys and results/options as values>
+}
+```  
+
+**Curl Sample:**
+```bash
+curl http://localhost:5000/rest/compare -X GET -H "Content-Type: application/json" -d '{"uid_list": ["2d63c2bcc2a9e1618c79310fdd2b77a83600a499f77c809a535e045aa499b169_42659840", ...], "redo": false}'
+```
+
+## /rest/binary/\<uid\>
+
+### POST
+
 ```python
 {
     "uid":  <string>
@@ -161,84 +213,4 @@ curl 'http://localhost:5000/rest/file_object/6afa145520c15df916818997fd87202e847
 **Curl Sample:**
 ```bash
 curl http://localhost:5000/rest/analysis -X GET -H "Content-Type: application/json" -d '{"uid": "ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31"}'
-```
-
-### Extended Analysis Result Download
-Equal to "Analysis Result Download" but includes file meta and summaries.  
-**URL:** /rest/extended_analysis  
-
-## 4. Compare
-
-### Request Compare
-**URL:** /rest/compare  
-**Method:** PUT  
-**Request:** json  
-```python
-{
-    "uid_list":  <list>,
-    "redo":  <Boolean>  # optional; if set to 'True' the comparison is executed, irrespective of whether the files were already compared
-}
-```
-**Response:** json  
-```python
-{
-   'status':  <Integer>,  # status: 0 = success; 1 = error
-   'message':  <String>   # error message on error
-}
-```  
-**Curl Sample:**
-```bash
-curl http://localhost:5000/rest/compare -X PUT -H "Content-Type: application/json" -d '{"uid_list": ["2d63c2bcc2a9e1618c79310fdd2b77a83600a499f77c809a535e045aa499b169_42659840", ...], "redo": false}'
-```
-
-### Compare Result Download
-**URL:** /rest/compare  
-**Method:** GET  
-**Request:** json  
-```python
-{
-    "uid_list":  <list>,
-}
-```
-**Response:** json  
-```python
-{
-    "general": {
-        "version": <dict with uid as keys and version as values>,
-        "virtual_file_path": <dict with uid as keys and virtual file path list as values>,
-        "hid": <dict>,  # keys: uids, values: hids,
-        "device_name": <dict>,  # keys: uids, values: device names
-        "release_date": <dict>,  # keys: uids, values: release dates (strings "YYYY-MM-DD")
-        "device_class": <dict>,  # keys: uids, values: device name classes
-        "number_of_files": <dict>,  # keys: uids, values: number of included files (int)
-        "size": <dict>,  # keys: uids, values: file size in bytes
-        "vendor": <dict>  # keys: uids, values: vendor names
-    },
-    "_id": <string>,  # the id is a string composed of the sorted uids split by semicolons
-    "plugins": <dict with plugins as keys and results/options as values>
-}
-```  
-Response is http-code 400 or 404 on error.  
-**Curl Sample:**
-```bash
-curl http://localhost:5000/rest/compare -X GET -H "Content-Type: application/json" -d '{"uid_list": ["2d63c2bcc2a9e1618c79310fdd2b77a83600a499f77c809a535e045aa499b169_42659840", ...], "redo": false}'
-```
-
-## 5. Search
-**URL:** /rest/search   
-**Method:** GET  
-**Request:** url
-```python
-search_query=<query>  # Mongo compatible search string. Needs to be URLencoded (cf. urllib.parse.quote).
-firmware_flag=<true/false> # Optional. If set to true, the firmware's uid including the file matching the search string will be returned.
-```
-**Response:** json  
-```python
-{
-    "uids":  <list of uid strings>
-}
-```  
-**Curl Sample:**
-```bash
-curl 'http://localhost:5000/rest/search?search_query=%7B%22device_class%22%3A%20%22Router%22%7D&firmware_flag=false'
 ```
