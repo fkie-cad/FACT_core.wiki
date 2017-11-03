@@ -125,56 +125,44 @@ curl 'http://localhost:5000/rest/file_object/6afa145520c15df916818997fd87202e847
 
 ## /rest/compare[/\<compare\_id\>]
 
-### POST
+Issue compares and retrieve compare results.
+
+### PUT
+
+Start the comparison of a given list of uids. The _uid\_list_ shall contain uids of already analysed FileObjects or Firmware objects. The body then contains a json document of the following structure:
 
 ```python
 {
     "uid_list":  <list>,
-    "redo":  <Boolean>  # optional; if set to 'True' the comparison is executed, irrespective of whether the files were already compared
+    "redo":  <Boolean>     # optional. if 'True' existing comparisons are overwritten
 }
 ```
 
+The response will contain a _status_ field among others. If the status is 1 an _error\_message_ field is added: 
+
 ```python
 {
-   'status':  <Integer>,  # status: 0 = success; 1 = error
-   'message':  <String>   # error message on error
+    "message": <string>,          # optional. If status == 0, a notice is provided
+    "status": 0,                  # 0 for success, 1 for an error
+    "request_resource": "/rest/compare",
+    "timestamp": <integer>,       # linux timestamp of request
+    "request": <json_document>,   # see request format
+    "error_message": <string>     # optional. Not present in for status == 0
 }
 ```  
 
-**Curl Sample:**
+### GET
+
+A compare result can be requested by GET request on the /rest/compare/\<compare_id\> endpoint, by providing a semicolon seperated list of uids as compare\_id (see example below). The reponse will contain a json_document with the compare result, along with the fields _status_, _timestamp_, _request\_resource_ and _request_ as meta data.
+
+**Curl Sample:** (PUT)
 ```bash
 curl http://localhost:5000/rest/compare -X PUT -H "Content-Type: application/json" -d '{"uid_list": ["2d63c2bcc2a9e1618c79310fdd2b77a83600a499f77c809a535e045aa499b169_42659840", ...], "redo": false}'
 ```
 
-### GET
-
-```python
-{
-    "uid_list":  <list>,
-}
-```
-
-```python
-{
-    "general": {
-        "version": <dict with uid as keys and version as values>,
-        "virtual_file_path": <dict with uid as keys and virtual file path list as values>,
-        "hid": <dict>,  # keys: uids, values: hids,
-        "device_name": <dict>,  # keys: uids, values: device names
-        "release_date": <dict>,  # keys: uids, values: release dates (strings "YYYY-MM-DD")
-        "device_class": <dict>,  # keys: uids, values: device name classes
-        "number_of_files": <dict>,  # keys: uids, values: number of included files (int)
-        "size": <dict>,  # keys: uids, values: file size in bytes
-        "vendor": <dict>  # keys: uids, values: vendor names
-    },
-    "_id": <string>,  # the id is a string composed of the sorted uids split by semicolons
-    "plugins": <dict with plugins as keys and results/options as values>
-}
-```  
-
-**Curl Sample:**
+**Curl Sample:** (GET)
 ```bash
-curl http://localhost:5000/rest/compare -X GET -H "Content-Type: application/json" -d '{"uid_list": ["2d63c2bcc2a9e1618c79310fdd2b77a83600a499f77c809a535e045aa499b169_42659840", ...], "redo": false}'
+curl 'http://localhost:5000/rest/compare/6a4cba6f73a25f179e4d42460e9383ba499f93e12a9d6d81a7bdf0ea9d936a13_566112;f432dcff65513707659d2d6f3dbd43eefcc580b8c1a48cd3c1ef17a51d71cbb3_564500' -X GET
 ```
 
 ## /rest/binary/\<uid\>
