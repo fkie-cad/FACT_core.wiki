@@ -32,6 +32,7 @@ Post without further parameters. The HTTP body shall contain a json document of 
   "firmware_version": <string>,
   "vendor": <string>,
   "release_date": <string>,
+  "tags": <string>,
   "requested_analysis_systems": <list>,
   "binary": <string(base64)>
 }
@@ -54,7 +55,7 @@ in case of an error, the _uid_ will not be present, instead an _error\_message_ 
 
 **Curl Sample:**
 ```bash
-curl http://localhost:5000/rest/firmware -X PUT -H "Content-Type: application/json" -d '{"vendor": "AVM", "device_class": "Router", "file_name": "rest_test.txt", "requested_analysis_systems": ["file_type", "file_hashes"], "binary": "dGVzdDEyMzQgdGhpcyBpcyBzb21lIHRlc3QgZmlsZQ==", "device_name": "rest_test", "firmware_version": "1", "release_date": "2011-01-01"}'
+curl http://localhost:5000/rest/firmware -X PUT -H "Content-Type: application/json" -d '{"vendor": "AVM", "device_class": "Router", "file_name": "rest_test.txt", "requested_analysis_systems": ["file_type", "file_hashes"], "binary": "dGVzdDEyMzQgdGhpcyBpcyBzb21lIHRlc3QgZmlsZQ==", "device_name": "rest_test", "firmware_version": "1", "release_date": "2011-01-01", "tags": "tag1,tag2"}'
 ```
 
 ### GET
