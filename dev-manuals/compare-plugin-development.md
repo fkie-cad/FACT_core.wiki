@@ -58,15 +58,15 @@ class ComparePlugin(ComparePluginBase):
     '''
 
     NAME = 'PLUGIN_NAME'
-    DEPENDENCYS = [LIST_ANALYSISES_THIS_PLUGIN_RELIES_ON]
-    VERSION = "x.x"
+    DEPENDENCIES = [LIST_ANALYSISES_THIS_PLUGIN_RELIES_ON]
+    VERSION = 'x.x'
 
     def compare_function(self, fo_list):
-        """
+        '''
         This function must be implemented by the plug-in.
         'fo_list' is a list with file_objects including analysis and all summaries
         this function should return a dictionary
-        """
+        '''
         result = {}
 
         # your code...
@@ -142,7 +142,7 @@ from ..code.YOUR_PLUGIN import ComparePlugin
 class TestComparePluginFileCoverage(ComparePluginTest):
      
     # This name must be changed according to the name of plug-in to test
-    PLUGIN_NAME = "YOUR_PLUGIN_NAME"
+    PLUGIN_NAME = 'YOUR_PLUGIN_NAME'
      
     def setup_plugin(self):
         """
@@ -156,9 +156,9 @@ class TestComparePluginFileCoverage(ComparePluginTest):
         return ComparePlugin(self, config=self.config)
  
     def test_YOUR_FIRST_TEST(self)
-        """
+        '''
         An initialized plugin instance is available at self.c_plugin
-        """
+        '''
         YOUR TEST CODE
 
 ```
