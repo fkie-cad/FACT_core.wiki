@@ -187,7 +187,7 @@ class AnalysisPlugin(YaraBasePlugin):
     '''
     NAME = "PLUGIN_NAME"
     DESCRIPTION = "a short description of the plugin"
-    DEPENDENCYS = [LIST_OF_PLUG-IN_NAMES_THAT_THIS_PLUGIN_RELYS ON]
+    DEPENDENCIES = [LIST_OF_PLUG-IN_NAMES_THAT_THIS_PLUGIN_RELYS ON]
     VERSION = "x.x"
     FILE = __file__
 
