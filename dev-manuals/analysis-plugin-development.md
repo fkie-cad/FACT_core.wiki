@@ -61,10 +61,10 @@ class AnalysisPlugin(BasePlugin):
     '''
     Some Description
     '''
-    NAME = "PLUGIN_NAME"
-    DESCRIPTION = "a short description of the plugin"
+    NAME = 'PLUGIN_NAME'
+    DESCRIPTION = 'a short description of the plugin'
     DEPENDENCIES = [LIST_OF_PLUG-IN_NAMES_THAT_THIS_PLUGIN_RELYS ON] 
-    VERSION = "x.x"
+    VERSION = 'x.x'
  
    def __init__(self, plugin_adminstrator, config=None, recursive=True):
         '''
@@ -87,7 +87,7 @@ class AnalysisPlugin(BasePlugin):
         File's binary is available via "file_object.binary".
         File's local storage path is available via "file_object.file_path".
         Results of other plug-ins can be accesd via "file_object.processed_analysis['PLUGIN_NAME']".
-        Do not forget to add these plug-ins to "DEPENDENCYS".
+        Do not forget to add these plug-ins to "DEPENDENCIES".
         '''
         return file_object
 
@@ -138,7 +138,7 @@ from ..code.YOUR_PLUGIN import AnalysisPlugin
  
 class test_analysis_plugin_YOUR_PLUGIN_NAME(AnalysisPluginTest):
  
-    PLUGIN_NAME = "YOUR_PLUGIN_NAME"
+    PLUGIN_NAME = 'YOUR_PLUGIN_NAME'
  
     def setUp(self):
         super().setUp()
@@ -185,10 +185,10 @@ class AnalysisPlugin(YaraBasePlugin):
     '''
     A Short description
     '''
-    NAME = "PLUGIN_NAME"
-    DESCRIPTION = "a short description of the plugin"
+    NAME = 'PLUGIN_NAME'
+    DESCRIPTION = 'a short description of the plugin'
     DEPENDENCIES = [LIST_OF_PLUG-IN_NAMES_THAT_THIS_PLUGIN_RELYS ON]
-    VERSION = "x.x"
+    VERSION = 'x.x'
     FILE = __file__
 
     def __init__(self, plugin_adminstrator, config=None, recursive=True):
