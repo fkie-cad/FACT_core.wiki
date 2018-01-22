@@ -62,11 +62,11 @@ mime_patterns = ['MIME_PATTERN_1', 'MIME_PATTERN_2', ...]
 version = 'x.x'
 
 def unpack_function(file_path, tmp_dir):
-    """
+    '''
     file_path specifies the input file.
     tmp_dir must be used to store the extracted files.
     Optional: Return a dict with meta information
-    """
+    '''
     INSERT YOUR UNPACKING CODE HERE
  
     return META_DICT
@@ -124,7 +124,7 @@ Therefore, you can specify an "encoding_overhead" in your META_DICT to fix a fal
 
 Example: Base 64 has an encoding overhead of 33%
 ```python
-META_DICT["encoding_overhead"] = 0.33
+META_DICT['encoding_overhead'] = 0.33
 ```
 
 ## Writing Mime-Type Definitions
