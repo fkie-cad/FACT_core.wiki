@@ -15,6 +15,8 @@ A plug-in consists of folders and files following the following template.
 │   └── PLUGIN_NAME.py
 ├── internal [OPTIONAL]
 │   └── ADDITIONAL_SOURCES_OR_CODE
+├── view [OPTIONAL]
+│   └── PLUGIN_NAME.html
 └── test
     ├── __init__.py
     ├── test_PLUGIN_NAME.py
@@ -49,10 +51,10 @@ exit 0
 This is the actual plug-in code.
 You should use the following self explanatory template to write your plug-in.
 ```python
-from compare.PluginBase import ComparePluginBase
+from compare.PluginBase import CompareBasePlugin
 
 
-class ComparePlugin(ComparePluginBase):
+class ComparePlugin(CompareBasePlugin):
     '''
     Some Description
     '''
