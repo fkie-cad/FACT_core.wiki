@@ -54,10 +54,10 @@ exit 0
 This is the actual plug-in code.
 You should use the following self explanatory template to write your plug-in.
 ```python
-from analysis.PluginBase import BasePlugin
+from analysis.PluginBase import AnalysisBasePlugin
  
 
-class AnalysisPlugin(BasePlugin):
+class AnalysisPlugin(AnalysisBasePlugin):
     '''
     Some Description
     '''
