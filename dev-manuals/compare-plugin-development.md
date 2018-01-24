@@ -15,13 +15,13 @@ A plug-in consists of folders and files following the following template.
 │   └── PLUGIN_NAME.py
 ├── internal [OPTIONAL]
 │   └── ADDITIONAL_SOURCES_OR_CODE
-├── view [OPTIONAL]
-│   └── PLUGIN_NAME.html
-└── test
-    ├── __init__.py
-    ├── test_PLUGIN_NAME.py
-    └── data [OPTIONAL]
-        └── SOME DATA FILES TO TEST
+├── test
+│    ├── __init__.py
+│    ├── test_PLUGIN_NAME.py
+│    └── data [OPTIONAL]
+│        └── SOME DATA FILES TO TEST
+└── view [OPTIONAL]
+    └── PLUGIN_NAME.html
 ```
 Each file is described below.
 
@@ -174,3 +174,8 @@ from common_helper_files import get_dir_of_file
 
 TEST_DATA_DIR = os.path.join(get_dir_of_file(__file__), 'data')
 ```
+
+### ./view/PLUGIN_NAME.html
+This optional file can can contain a customized view utilizing [Jinja2](http://jinja.pocoo.org/docs/2.9/) template features.
+In general a standard template is used to show the results of an analysis.
+This standard view just generates a table from the result dictonary including all entries. 
