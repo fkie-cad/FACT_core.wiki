@@ -13,3 +13,13 @@ To ease the amount of configuration, this privilege can be applied to multiple r
 
 The standard browser interface is given an additional login/logout tab to enter username/password. Additionally an api key is generated for each user which can be used in the _Authorization_ header field of a http request to authenticate against the REST-API.
 
+## Configuration
+
+The authentication feature is turned off by default to keep backwards compatibility as well as spare internal setups the unnecessary overhead.
+Turning it on is achieved by simply setting the `authentication` option in the config file to `true`.
+The authentication feature comes packaged with a user management tool `src/manage_users.py` that can create users and roles. Also it allows adding/removing roles to/from users and listing the api key for an existing user.
+A GUI based user management is not considered yet.
+
+Adding privileges to a role can be achieved by changing the `PRIVILEGES` field in the `src/security_switch.py` script.
+This field is a dictionary mapping each privilege to a set of roles.
+The privilege of an endpoint is given to the `roles_accepted` decorator of the endpoint function. Thus, by changing the parameter of the endpoint, the privilege can be changed.
