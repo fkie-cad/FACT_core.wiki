@@ -24,6 +24,8 @@ Adding privileges to a role can be achieved by changing the `PRIVILEGES` field i
 This field is a dictionary mapping each privilege to a set of roles.
 The privilege of an endpoint is given to the `roles_accepted` decorator of the endpoint function. Thus, by changing the parameter of the endpoint, the privilege can be changed.
 
+Warning: Because the common ajax endpoints, the **compare** privilege, has to be at least as powerful as **view_analysis**, when the default privilege <> endpoint mapping is applied.
+
 ## Default Privileges
 
 As of now these privileges and roles are configured:
