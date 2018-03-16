@@ -156,4 +156,12 @@ Finally we need to give our users the intended roles (admin:superuser & worker:a
 5. Type `worker` and hit enter
 6. Type `analyst` and hit enter -- The role will be granted to the user as well
 
-Congratulations. You successfully initialized your users.
+Congratulations! You successfully initialized your users.
+If you need the API keys for your users you can also get them via the user management tool:
+
+1. Type `get_apikey_for_user` and hit enter
+2. Type `admin` and hit enter -- The key will be given on stdout
+1. Type `get_apikey_for_user` again and hit enter
+2. Type `worker` and hit enter -- Again the key will be given on stdout
+
+Further users and roles can be created just like above. If actions are applied to none existing users/roles or a previously existing user/role should be created again, the tool will issue error messages. Users can be deleted, roles can not be deleted.
