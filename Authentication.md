@@ -129,7 +129,7 @@ The **admin** will be provided the *superuser* role while **worker** will be ass
 
 After installing at least the fact frontend (`./install.py -F`) the path for the user database, defined in the main.cfg should exist. If another path is intended, the directory for this path is to be created before proceeding with the creation of users and roles.
 
-On invokation `./src/manage_users.py` will open a connection to the database specified in the given config file (default is the main.cfg). If the database does not yet exist, it will be created.
+On invocation `./src/manage_users.py` will open a connection to the database specified in the given config file (default is the main.cfg). If the database does not yet exist, it will be created.
 After starting, the script will ask the user to specify an action (type **help** for a list of actions).
 We want to first create our roles: *superuser* and *analyst*.
 
