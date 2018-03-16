@@ -5,6 +5,7 @@
 1. [Concept](#1-concept)
 2. [Configuration](#2-configuration)
 3. [Default Privileges](#3-default-privileges)
+4. [Example Setup](#4-example-setup)
 
 ## 1. Concept
 
@@ -114,10 +115,45 @@ The default privilege / endpoint mapping looks as follows:
     'status': [
        '/statistic',
        '/system_health',
-       '/' ,
-       '/about'
+       '/' 
     ]
 }
 ```
 
-Note: No route is accessible without authentication.
+Note: Only the `/about` route is accessible without authentication.
+
+## 4. Example Setup
+
+This example sets up FACT with the default privileges and roles along with two users **admin** and **worker**.
+The **admin** will be provided the *superuser* role while **worker** will be assigned to *analyst*.
+
+After installing at least the fact frontend (`./install.py -F`) the path for the user database, defined in the main.cfg should exist. If another path is intended, the directory for this path is to be created before proceeding with the creation of users and roles.
+
+On invokation `./src/manage_users.py` will open a connection to the database specified in the given config file (default is the main.cfg). If the database does not yet exist, it will be created.
+After starting, the script will ask the user to specify an action (type **help** for a list of actions).
+We want to first create our roles: *superuser* and *analyst*.
+
+1. Type `create_role` and hit enter
+2. Type `superuser` and hit enter -- The role will then be created 
+3. Type `create_role` again and hit enter
+4. Type `analyst` and hit enter -- The role will then be created as well
+
+Now we want to create our users **admin** and **worker**:
+
+1. Type `create_user` and hit enter
+2. Type `admin` and hit enter
+3. Type your password - lets say you will choose the super secure password *admin* - and hit enter -- The user will then be created
+4. Type `create_user` again and hit enter
+5. Type `worker` and hit enter
+6. Type password again - this time we assume you chose *worker* - and hit enter -- The user will then be created as well
+
+Finally we need to give our users the intended roles (admin:superuser & worker:analyst):
+
+1. Type `add_role_to_user` and hit enter
+2. Type `admin` and hit enter
+3. Type `superuser` and hit enter -- The role will be granted to the user
+4. Type `add_role_to_user` again and hit enter
+5. Type `worker` and hit enter
+6. Type `analyst` and hit enter -- The role will be granted to the user as well
+
+Congratulations. You successfully initialized your users.
