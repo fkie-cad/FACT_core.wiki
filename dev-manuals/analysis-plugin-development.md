@@ -4,6 +4,8 @@ Analysis plug-ins  can work on the binaries, as well as on resutls of other plug
 The plug-ins can be executed just on the outer firmware container as well as on each single extracted file.
 If it is executed on each extracted file, a result summary can be recursivly propagated to the parent files. 
 
+:information_source: You can copy our minimal functional [hello world plug-in](https://github.com/fkie-cad/FACT_analysis_plugin_template) to start your own.
+
 ## Write an Analysis Plug-In
 FACT detects plug-ins automatically as long as they are stored in *src/plugins/analysis*. 
 
