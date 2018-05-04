@@ -11,6 +11,7 @@
 2. [FileObject](#restfile_objectuid)
 3. [Compare](#restcomparecompare_id)
 4. [Binary](#restbinaryuid)
+5. [Authentication](#authentication)
 
 In accordance to best practices in HTTP API design, the **FACT** REST API has recently been changed to be more streamlined, partly by reducing the number of endpoints to four: _/firmware_, _/file\_objects_, _/binary_ and _/compare_.
 The _firmware_ and _file\_object_ endpoints support a common set of parameters: _query_, _offset_ and _limit_.
@@ -192,4 +193,14 @@ The response contains the binary in base64 encoding as well as the SHA-256 sum o
 **Curl Sample:**
 ```bash
 curl http://localhost:5000/rest/binary/ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31 -X GET
+```
+
+## Authentication
+
+If the authentication option is enabled in the configuration, each REST request has to be accompanied by an API key in the HTTP header. For more information regarding the authentication in general and which function needs what level of privilege see [FACT authentication](https://github.com/fkie-cad/FACT_core/wiki/Authentication).
+
+If your user has been given the exemplary key `ABCDEFG=` a request to the `/rest/binary` endpoint in accordance to the  example given above would look like:
+
+```bash
+curl http://localhost:5000/rest/binary/ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31 -X GET --header 'Authorization: ABCDEFG=' -L
 ```
