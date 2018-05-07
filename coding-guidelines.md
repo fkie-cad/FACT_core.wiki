@@ -16,3 +16,4 @@ pep8ignore =
 * ```(__main__)``` programs must have a return value: use **sys.exit()**
 * ```(__main__)``` programs shall provide *--version* (-v) and *--help* (-h) command line options: use **argparse**
 * Dates should be formated according to ISO 8601: **YYYY-MM-DD**
+* Type Hints (in accordance with [PEP 484](https://www.python.org/dev/peps/pep-0484/)) are encouraged (in places where they are helpful) but will **not** be enforced
