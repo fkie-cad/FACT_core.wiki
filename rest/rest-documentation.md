@@ -23,11 +23,13 @@ Upload a firmware and query the firmware database.
 
 ### PUT
 
+❗️ From version 2.5 there is a new field "device_part".  
 Post without further parameters. The HTTP body shall contain a json document of the following structure:
 
 ```python
 {
   "device_name": <string>,
+  "device_part": <string>,           # new in FACT 2.5
   "device_class": <string>,
   "file_name": <string>,
   "firmware_version": <string>,
