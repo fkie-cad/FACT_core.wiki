@@ -1,5 +1,19 @@
 # File Object
 
+## Processed Analysis
+
+*FileObject.processed_analysis* is a dictionary of the following structure:
+
+```python
+{
+    'PLUGIN_NAME': {
+                     'FEATURE_1': SOME_DATA,
+                     'FEATURE_2': SOME_DATA,
+                     'summary': ['feature 1', 'feature 2']
+                 }
+}
+```
+
 ## Virtual File Path
 
 *FileObject.virtual_file_path* is a dictionary of the following structure:
