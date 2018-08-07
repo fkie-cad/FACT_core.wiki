@@ -1,8 +1,6 @@
-# Data Structures
+# File Object
 
-## File Object
-
-### Virtual File Path
+## Virtual File Path
 
 *FileObject.virtual_file_path* is a dictionary of the following structure:
 
