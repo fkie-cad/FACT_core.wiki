@@ -11,6 +11,7 @@
 2. [FileObject](#restfile_objectuid)
 3. [Compare](#restcomparecompare_id)
 4. [Binary](#restbinaryuid)
+6. [Binary Search](#restbinary_searchsearch_id)
 5. [Authentication](#authentication)
 
 In accordance to best practices in HTTP API design, the **FACT** REST API has recently been changed to be more streamlined, partly by reducing the number of endpoints to four: _/firmware_, _/file\_objects_, _/binary_ and _/compare_.
@@ -195,6 +196,55 @@ The response contains the binary in base64 encoding as well as the SHA-256 sum o
 **Curl Sample:**
 ```bash
 curl http://localhost:5000/rest/binary/ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31 -X GET
+```
+
+## /rest/binary_search[/\<search\_id\>]
+
+Start a binary search on the binary database (or optionally on a single firmware) and fetch the results.
+
+### POST
+
+Start a binary search on the binary database by providing a set of YARA rules in the request data.
+The request data should have the form:
+```python
+{
+  "rule_file": <string>,  # a string containing the YARA rules
+  "uid": <string>         # optional: the firmware UID
+}
+```
+The UID is optional and only needs to be included if the search should be executed on the files of a single firmware.
+
+The response data contains a `search_id` which is used to fetch the search results. 
+The POST only initiates the search.
+In order to get the search results, please use the GET interface.
+
+#### Curl Sample
+```bash
+curl 127.0.0.1:5000/rest/binary_search -X POST -d '{"rule_file": "rule rulename {strings: $a = \"OpenSSL\" condition: $a }", "uid": "715947e9e69aefcde3c09fe0b769a7210b0646b542bd8d958e3902eacb661ca7_2551176"}' -H "Content-Type: application/json"
+```
+
+### GET
+
+Get the results of a previously initiated binary search.
+The `search_id` (provided by the POST request) is needed to fetch the corresponding search result.
+The result of the search request can only be fetched once. 
+After this, the search needs to be started again.
+
+The results have the form:
+```python
+{
+    'binary_search_results': {
+        '<rule_name_1>': ['<matching_uid_1>', ...],
+        '<rule_name_2>': [...], 
+        ...
+    },
+    ...
+}
+```
+
+#### Curl Sample
+```bash
+curl -X GET 127.0.0.1:5000/rest/binary_search/77479d57ad4c24cc471413147e1eb456915cde22ae07a3c2761d95d1eb5d9545_1533566955.8252065
 ```
 
 ## Authentication
