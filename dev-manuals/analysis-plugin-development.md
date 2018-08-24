@@ -65,6 +65,7 @@ class AnalysisPlugin(AnalysisBasePlugin):
     '''
     NAME = 'PLUGIN_NAME'
     DESCRIPTION = 'a short description of the plugin'
+    MIME_BLACKLIST = [optional list of MIME types that should be ignored by the plugin]
     DEPENDENCIES = [LIST_OF_PLUG-IN_NAMES_THAT_THIS_PLUGIN_RELYS ON] 
     VERSION = 'x.x'
  
@@ -100,6 +101,8 @@ You can access a field (e.g. "option_a") of your configuration with the followin
 ```python
 self.config.get(self.NAME, "option_a")
 ```
+Instead of the optional `MIME_BLACKLIST`, you can also use `MIME_WHITELIST` to specify a list of allowed MIME types.
+
 :thumbsup: **Hint:**  All analysis plug-ins have an optional parameter "threads" implemented in the "BasePlugin" class. 
 If you do not set this parameter, there will be just one instance of your plug-in. 
 
