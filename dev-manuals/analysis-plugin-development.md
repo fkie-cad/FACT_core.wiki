@@ -102,6 +102,7 @@ You can access a field (e.g. "option_a") of your configuration with the followin
 self.config.get(self.NAME, "option_a")
 ```
 Instead of the optional `MIME_BLACKLIST`, you can also use `MIME_WHITELIST` to specify a list of allowed MIME types.
+These lists can also be set in the configuration file by adding `mime_blacklist = mime1, mime2, ...` (or `mime_whitelist`) to the section of the respective plugin.
 
 :thumbsup: **Hint:**  All analysis plug-ins have an optional parameter "threads" implemented in the "BasePlugin" class. 
 If you do not set this parameter, there will be just one instance of your plug-in. 
