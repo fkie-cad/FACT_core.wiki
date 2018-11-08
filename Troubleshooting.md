@@ -1,7 +1,7 @@
 # Troubleshooting
 
-1) [Installation Issues](troubleshooting/installation)
-2) [Runtime Issues](troubleshooting/runtime)
+1) [Installation Issues](troubleshooting-installation)
+2) [Runtime Issues](troubleshooting-runtime)
 
 ## Unexpected Errors During Firmware Analysis
 This most likley happens if you ran out of memory at some point. Check your swap utilizing `$free`. If there is data in your swap, it is in indicator that the out of memory situation occured. 
