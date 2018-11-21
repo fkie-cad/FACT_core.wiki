@@ -206,3 +206,33 @@ from common_helper_files import get_dir_of_file
 
 TEST_DATA_DIR = str(Path(Path(__file__).parent, 'data'))
 ```
+
+## 2. Write yara-based analysis plugin
+A lot of analysis is based on simple pattern matching.
+Therefore FACT provides a special "YaraBasePlugin" utilizing the [Yara](http://virustotal.github.io/yara/) pattern matching system. 
+
+Yara-based plugins are quite easy to create once you have signature files:
+1. Store your Yara rule files to the signatures directory (as seen in [0](#0-Introduction))
+2. Customize the following plug-in template instead of the original template shown in [1](#1-Write-general-analysis-plugin)
+
+```python
+from analysis.YaraPluginBase import YaraBasePlugin
+
+
+class AnalysisPlugin(YaraBasePlugin):
+    '''
+    A Short description
+    '''
+    NAME = 'PLUGIN_NAME'
+    DESCRIPTION = 'a short description of the plugin'
+    DEPENDENCIES = [LIST_OF_PLUG-IN_NAMES_THAT_THIS_PLUGIN_RELYS ON]
+    VERSION = 'x.x'
+    FILE = __file__
+
+    def __init__(self, plugin_adminstrator, config=None, recursive=True):
+        super().__init__(plugin_adminstrator, config=config, recursive=recursive, plugin_path=__file__)
+``` 
+
+3. Done!
+
+Additional optional steps include configuration of threads, designing an own view and writing tests as for the general plugin development.
