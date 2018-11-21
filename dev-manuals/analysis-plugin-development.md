@@ -9,7 +9,7 @@
 
 FACT Analysis plug-ins can work on either the binaries of an object or on results of other plug-ins, as well as on both.
 In general a plugin is executed on each single object which is extracted from the uploaded firmware container.
-If a plugin should be run only on the outer container, this can be specified in the plugin code. This is explained in []()
+If a plugin should be run only on the outer container, this can be specified in the plugin code. This is explained in [1](#1-Write-general-analysis-plugin).
 This allows to run the same set of analysis on each firmware layer.
 Results of each layer can be propagated by adding a summary to the plugin, thus making partial results visible at the firmware level.
 The ability to use results of other plugins, additionally allows to create incremental analysis workflows.
