@@ -33,7 +33,7 @@ Post without further parameters. The HTTP body shall contain a json document of 
   "device_part": <string>,           # new in FACT 2.5
   "device_class": <string>,
   "file_name": <string>,
-  "version": <string>,               # supercedes firmware_version field
+  "version": <string>,               # supersedes firmware_version field
   "vendor": <string>,
   "release_date": <string>,
   "tags": <string>,
