@@ -1,15 +1,21 @@
-# Analysis Plug-In Development Guide
+# Analysis Plugin Development
 
-Analysis plug-ins  can work on the binaries, as well as on resutls of other plug-ins.
-The plug-ins can be executed just on the outer firmware container as well as on each single extracted file.
-If it is executed on each extracted file, a result summary can be recursivly propagated to the parent files. 
+0. [Introduction](#0-Introduction)
+1. [Write general analysis plugin](#1-Write-general-analysis-plugin)
+2. [Write yara-based analysis plugin](#2-Write-yara-based-analysis-plugin)
+3. [Add tag based on analysis result](#3-Add-tag-based-on-analysis-result)
 
-:information_source: You can copy our minimal functional [hello world plug-in](https://github.com/fkie-cad/FACT_analysis_plugin_template) to start your own.
+## 0. Introduction
 
-## Write an Analysis Plug-In
-FACT detects plug-ins automatically as long as they are stored in *src/plugins/analysis*. 
+FACT Analysis plug-ins can work on either the binaries of an object or on results of other plug-ins, as well as on both.
+In general a plugin is executed on each single object which is extracted from the uploaded firmware container.
+If a plugin should be run only on the outer container, this can be specified in the plugin code. This is explained in []()
+This allows to run the same set of analysis on each firmware layer.
+Results of each layer can be propagated by adding a summary to the plugin, thus making partial results visible at the firmware level.
+The ability to use results of other plugins, additionally allows to create incremental analysis workflows.
 
-A plug-in consists of folders and files following the following template.  
+FACT detects plug-ins automatically as long as they are stored in *src/plugins/analysis*.
+A plug-in consists of folders and files following the following template.
 ```
 .
 ├── __init__.py
@@ -20,19 +26,19 @@ A plug-in consists of folders and files following the following template.
 ├── internal [OPTIONAL]
 │   └── ADDITIONAL_SOURCES_OR_CODE
 ├── signatures [OPTIONAL: JUST FOR YARA PLUGINS]
-├── test
+├── test [OPTIONAL]
 │   ├── __init__.py
 │   ├── test_PLUGIN_NAME.py
-│   └── data [OPTIONAL]
+│   └── data
 │       └── SOME DATA FILES TO TEST
 └── view 
     └── PLUGIN_NAME.html [OPTIONAL]
 ```
-Each file is described below.
+With only the `__init__.py` files and the `code/PLUGIN_NAME.py` being mandatory for the plugin to work, let's have a quick look on the other files:
 
 ### ./install.sh
-*install.sh* is an optional file that can provide additional bash code that should be run on install.
-*install.sh* is automatically triggered by FACT's installation script.
+*install.sh* when provided is automatically triggered by FACT's installation script. :warning: note that execution permission has to be given to the script.
+*install.sh* can then be used to add all necessary dependencies for your plugin. This can range from installing python packages, compiling github projects to building docker containers.
 
 A basic install.sh shall look like this.
 ```sh
@@ -48,13 +54,32 @@ echo "------------------------------------"
 [YOUR CODE HERE]
 	
 exit 0
-
 ```
-:exclamation: **Do not forget the "exit 0" at the end!** If you miss it and something goes wrong, the installer will end-up in an infinite loop!
+:exclamation: **Do not forget the "exit 0" at the end!** If you miss it and something goes wrong, the installer will end-up in an infinite loop! The cd at the start makes shure you are in the plugin directory.
+
+### ./view/PLUGIN_NAME.html
+This optional file can can contain a customized view utilizing [Jinja2](http://jinja.pocoo.org/docs/2.9/) template features.
+In general a standard template is used to show the results of an analysis.
+This standard view just generates a table from the result dictonary including all entries.
+:warning: Due to the internal FACT processing, this directory should not contain more than one file. That means you cannot add dependencies, like .js or .css files to your view.
+
+---
+
+:information_source: To get started you can copy our minimal functional [hello world plug-in](https://github.com/fkie-cad/FACT_analysis_plugin_template) to start your own development.
+
+## 1. Write general analysis plugin
+
+Plugins may implement completly genuine analysis techniques, use available python libraries or merely wrap existing third party code.
+As input a plugin is presented with a FileObject.
+During analysis a plugin result should be added to that object.
+Finally the object is returned again.
+The relevant parts of the FileObject class (`processed_analysis` and `binary`) are described in the comments inside the code template.
+
+Let's have a look on the plugin template:
 
 ### ./code/PLUGIN_NAME.py
 This is the actual plug-in code.
-You should use the following self explanatory template to write your plug-in.
+The following should mostly be self explanatory and can be used to write your own plug-in.
 ```python
 from analysis.PluginBase import AnalysisBasePlugin
  
@@ -69,7 +94,7 @@ class AnalysisPlugin(AnalysisBasePlugin):
     DEPENDENCIES = [LIST_OF_PLUG-IN_NAMES_THAT_THIS_PLUGIN_RELYS ON] 
     VERSION = 'x.x'
  
-   def __init__(self, plugin_adminstrator, config=None, recursive=True):
+    def __init__(self, plugin_adminstrator, config=None, recursive=True):
         '''
         recursive flag: If True recursively analyze included files
         '''
@@ -96,45 +121,53 @@ class AnalysisPlugin(AnalysisBasePlugin):
 
 ```
 
-If your plug-in provides configuration options, you can add them to *src/main.cfg* in a section named as your plug-in. 
+#### Black/Whitelisting
+The blacklisting feature of FACT is used to increase the system performance, by skipping irrelevant file types.
+For example compressed file types like zip-archives will not produce results for most analysis plug ins.
+
+Instead of the optional `MIME_BLACKLIST`, you can also use `MIME_WHITELIST` to specify a list of allowed MIME types.
+This allows plugins to target specific files. E.g. the *exploit mitigations* plugin will only work on elf-files so this can be whitelisted.
+
+#### Configuration
+If your plug-in needs configuration options, you can add them to *src/main.cfg* in a section named as your plug-in. 
 You can access a field (e.g. "option_a") of your configuration with the following Code:
 ```python
 self.config.get(self.NAME, "option_a")
 ```
-Instead of the optional `MIME_BLACKLIST`, you can also use `MIME_WHITELIST` to specify a list of allowed MIME types.
-These lists can also be set in the configuration file by adding `mime_blacklist = mime1, mime2, ...` (or `mime_whitelist`) to the section of the respective plugin.
 
-:thumbsup: **Hint:**  All analysis plug-ins have an optional parameter "threads" implemented in the "BasePlugin" class. 
-If you do not set this parameter, there will be just one instance of your plug-in. 
+The black/whitelists can be set in the configuration file as well by adding `mime_blacklist = mime1, mime2, ...` (or `mime_whitelist`) to the section of the plugin.
+
+An important configuration option is the **threads** value.
+Looking at the default config you see that most plugins have a value of 2 or higher. 
+The values directly corresponds to the number of concurrent plugin instances FACT will run.
+Memory heavy plugins should set this value conservatively while other, fast plugins might set a value of 4, 8 or higher depending on your system.
+:warning: Default for threads is 1.
+
+The recursive parameter in the plugin `__init__` controls if a plugin runs on all included files.
+If you set it to `False`, the plugin will only be executed on the firmware object.
 
 ### ./internal
-The optional folder *internal* can provide additional code or other stuff needed for the plugin.  
-You can use the following code to get the absolute path of the internal directory:  
+The optional folder *internal* can provide additional code or other stuff needed for the plugin.
+You can use the following code to get the absolute path of the internal directory:
 ```python
-import os
-from common_helper_files import get_dir_of_file
-
-
-INTERNAL_DIRECTORY_PATH = os.path.join(get_dir_of_file(__file__), '../internal')
-```
-If you want to load python libraries/files from the internal directory you can use the following code.
-```python
-import os
+from pathlib import Path
 import sys
-from common_helper_files import get_dir_of_file
 
-
-INTERNAL_DIRECTORY_PATH = os.path.join(get_dir_of_file(__file__), '../internal')
-
-sys.path.append(INTERNAL_DIRECTORY_PATH)
-from YOUR_PYTHON_FILE_IN_INTERNAL_DIRECTORY import WHATEVER
-
+INTERAL_DIRECTORY = sys.path.append(str(Path(Path(__file__).parent.parent, 'internal')))
+sys.path.append(INTERNAL_DIRECTORY)
 ```
+The last line is used to add the internal directory to your python path.
+It is only needed if code is stored there.
+Once you have added the path like that, you can just import from modules inside the internal directory as from normal libraries.
 
 ### ./test/test_PLUGIN_NAME.py
-This file includes your test code.
-Since analysis plug-ins use a complex multithreading aprroach, you might want to use this template to simplify your testing.
-The AnalysisPluginTest class used by the template handles all the multithreadding stuff and checks some general stuff (e.g. plugin registration success).
+This file contains your test code.
+In general, FACT has quite a high code coverage, so if you intend to contribute to the core, tests will be necessary.
+For internal development tests might not be needed, though they might be helpful in debugging sources of failure.
+
+Since analysis plug-ins use a complex multithreading approach, instantiating a plugin in tests is not easy.
+You might want to use this template to simplify your testing.
+The AnalysisPluginTest class used by the template handles all the multithreading stuff and checks some general stuff (e.g. plugin registration success):
 
 ```python
 from test.unit.analysis.analysis_plugin_test_class import AnalysisPluginTest
@@ -161,6 +194,9 @@ class test_analysis_plugin_YOUR_PLUGIN_NAME(AnalysisPluginTest):
         # your test code
 
 ```
+Using this template you can just call functions inside your plugin class from the instance given at self.analysis_plugin.
+Note that by running the default tests (simply calling `pytest` from your FACT_core directory) all plugin tests will run as well.
+
 ### ./test/data
 This folder shall contain any additional files, that are needed for your tests.
 You can address this folder using the following code in your test code file.
@@ -168,35 +204,5 @@ You can address this folder using the following code in your test code file.
 import os
 from common_helper_files import get_dir_of_file
 
-TEST_DATA_DIR = os.path.join(get_dir_of_file(__file__), 'data')
+TEST_DATA_DIR = str(Path(Path(__file__).parent, 'data'))
 ```
-
-### ./view/PLUGIN_NAME.html
-This optional file can can contain a customized view utilizing [Jinja2](http://jinja.pocoo.org/docs/2.9/) template features.
-In general a standard template is used to show the results of an analysis.
-This standard view just generates a table from the result dictonary including all entries.  
-
-## Yara Plug-In Development
-Many analysis are based on simple pattern matching. 
-Therefore FACT provides a special "YaraBasePlugin" utilizing the [Yara](http://virustotal.github.io/yara/) pattern matching system. 
-
-Store your Yara rule files to the signatures directory.
-Use the following plug-in template instead of the original template shown above.
-
-```python
-from analysis.YaraPluginBase import YaraBasePlugin
-
-
-class AnalysisPlugin(YaraBasePlugin):
-    '''
-    A Short description
-    '''
-    NAME = 'PLUGIN_NAME'
-    DESCRIPTION = 'a short description of the plugin'
-    DEPENDENCIES = [LIST_OF_PLUG-IN_NAMES_THAT_THIS_PLUGIN_RELYS ON]
-    VERSION = 'x.x'
-    FILE = __file__
-
-    def __init__(self, plugin_adminstrator, config=None, recursive=True):
-        super().__init__(plugin_adminstrator, config=config, recursive=recursive, plugin_path=__file__)
-``` 
