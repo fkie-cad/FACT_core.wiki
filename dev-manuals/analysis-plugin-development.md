@@ -236,3 +236,26 @@ class AnalysisPlugin(YaraBasePlugin):
 3. Done!
 
 Additional optional steps include configuration of threads, designing an own view and writing tests as for the general plugin development.
+
+## 3. Add tag based on analysis result
+
+FACT has a simple tagging mechanism, that allows to set tags for single files as well as propagate these tags to appear on the outer container object.
+This allows to display critical information in a more visible way.
+
+To set a tag in your plugin you can use two built-in/helper-functions as seen in this snipped:
+```python
+from helperFunctions.tag import TagColor
+# [...]
+        self.add_analysis_tag(
+            file_object=file_object,
+            tag_name='internal_tag_identifier',
+            value='Content shown on tag in GUI',
+            color=TagColor.ORANGE,
+            propagate=True
+        )
+# [...]
+```
+The analysis base plugin implements the `add_analysis_tag` method so you can use it with `self`.
+The propagate flag controls if the tag should be shown in the outer container as well.
+For very significant information this might be useful.
+`TagColor` is an enum style class that contains the values *GRAY*, *BLUE*, *GREEN*, *LIGHT_BLUE*, *ORANGE* and *RED*.
