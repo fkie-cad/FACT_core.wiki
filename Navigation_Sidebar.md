@@ -13,6 +13,7 @@
 2. [Analysis Plugins](https://github.com/fkie-cad/FACT_core/wiki/analysis-plugin-development)
 3. [Compare Plugins](https://github.com/fkie-cad/FACT_core/wiki/compare-plugin-development)
 4. [Data Structures](https://github.com/fkie-cad/FACT_core/wiki/data-structures)
+5. [Known Vulnerabilities](https://github.com/fkie-cad/FACT_core/wiki/Known_Vulnerability_Rules)
 
 # FACT Usage
 
