@@ -22,6 +22,7 @@ The following manuals explain how to write these plug-ins.
  
 ## Manuals
 :exclamation: Before you start developing your own plug-ins, have a look at our [coding guidlines](coding-guidelines).  
+:exclamation: Futhermore set `throw_exceptions` in `src/config/main.cfg -> ExperteSettings` to `true`.   
 :question: If you have any questions or problems regarding plug-in development, do not hesitate to [ask](https://github.com/fkie-cad/FACT_core/issues/new).
 
 You can develop your plug-in in your own repository under your favorite license.
