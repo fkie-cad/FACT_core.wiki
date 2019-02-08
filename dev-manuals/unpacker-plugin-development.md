@@ -61,6 +61,7 @@ name = 'PLUGIN_NAME'
 mime_patterns = ['MIME_PATTERN_1', 'MIME_PATTERN_2', ...]
 version = 'x.x'
 
+
 def unpack_function(file_path, tmp_dir):
     '''
     file_path specifies the input file.
@@ -68,10 +69,11 @@ def unpack_function(file_path, tmp_dir):
     Optional: Return a dict with meta information
     '''
     INSERT YOUR UNPACKING CODE HERE
- 
+
     return META_DICT
- 
- # ----> Do not edit below this line <----
+
+
+# ----> Do not edit below this line <----
 def setup(unpack_tool):
     for item in mime_patterns:
         unpack_tool.register_plugin(item, (unpack_function, name, version))
