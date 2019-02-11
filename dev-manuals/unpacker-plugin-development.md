@@ -86,22 +86,18 @@ It will return STDOUT and STDERR as a combined string and it will not raise an e
 The optional folder *internal* can provide additional code or other stuff needed for the plug-in.  
 You can use the following code to get the absolute path of the internal directory:  
 ```python
-import os
-from common_helper_files import get_dir_of_file
+from pathlib import Path
 
-
-INTERNAL_DIRECTORY_PATH = os.path.join(get_dir_of_file(__file__), '../internal')
+INTERNAL_DIR = Path(Path(__file__).parent.parent, 'internal')
 ```
 If you want to load python libraries/files from the internal directory you can use the following code.
 ```python
-import os
 import sys
-from common_helper_files import get_dir_of_file
+from pathlib import Path
 
+INTERNAL_DIR = Path(Path(__file__).parent.parent, 'internal')
+sys.path.append(str(INTERNAL_DIR))
 
-INTERNAL_DIRECTORY_PATH = os.path.join(get_dir_of_file(__file__), '../internal')
-
-sys.path.append(INTERNAL_DIRECTORY_PATH)
 from YOUR_PYTHON_FILE_IN_INTERNAL_DIRECTORY import WHATEVER
 
 ```
