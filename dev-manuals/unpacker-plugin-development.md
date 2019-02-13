@@ -109,10 +109,9 @@ This file includes your test code.
 This folder shall contain any additional files, that are needed for your tests.
 You can address this folder using the following code in your test code file.
 ```python
-import os
-from common_helper_files import get_dir_of_file
+from pathlib import Path
 
-TEST_DATA_DIR = os.path.join(get_dir_of_file(__file__), 'data')
+TEST_DATA_DIR = Path(__file__).parent / 'data'
 ```
 
 ## Special Cases
