@@ -88,14 +88,14 @@ You can use the following code to get the absolute path of the internal director
 ```python
 from pathlib import Path
 
-INTERNAL_DIR = Path(Path(__file__).parent.parent, 'internal')
+INTERNAL_DIR = Path(__file__).parent.parent / 'internal'
 ```
 If you want to load python libraries/files from the internal directory you can use the following code.
 ```python
 import sys
 from pathlib import Path
 
-INTERNAL_DIR = Path(Path(__file__).parent.parent, 'internal')
+INTERNAL_DIR = Path(__file__).parent.parent / 'internal'
 sys.path.append(str(INTERNAL_DIR))
 
 from YOUR_PYTHON_FILE_IN_INTERNAL_DIRECTORY import WHATEVER
