@@ -1,3 +1,15 @@
+# Troubleshooting: Installation
+
+**Error**:  
+```sh
+TypeError: execute_shell_command() got an unexpected keyword argument 'check'
+```
+**Solution:**  
+```sh
+sudo -EH pip3 install --upgrade git+https://github.com/fkie-cad/common_helper_process.git
+```
+
+
 # Troubleshooting: Runtime
 
 ## Unexpected Errors During Firmware Analysis
