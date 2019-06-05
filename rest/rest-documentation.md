@@ -97,6 +97,7 @@ Requests on the complete database are responded similar:
 ```
 
 In case of an error, the _uids_ or _firmware_ field respectively will be replaced again by an _error\_message_ field.
+To get a full summary of the analyses when requesting a single firmware, add the URL parameter `summary=true` to your request.
 
 **Curl Sample:** (Multiple Firmware objects)
 ```bash
