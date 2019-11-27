@@ -13,3 +13,8 @@ This command should fix the issue:
 ```sh
 $ sudo -EH pip3 install --upgrade distro 
 ```
+
+:warning: If your distribution is not supported but you'd like to try anyway (most Debian based systems support FACT, even if we do not officially list them) you can either
+- add your codename (see above: **distro**) in the `src/install.py`
+- or replace the distro check by simply returning one of the valid strings (also in `src/install.py`)
+Typically if errors occur, it happens for docker or mongodb where we have to add download mirrors to the `apt.sources`.
