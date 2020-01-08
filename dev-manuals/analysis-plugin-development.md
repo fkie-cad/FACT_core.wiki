@@ -175,7 +175,7 @@ from test.unit.analysis.analysis_plugin_test_class import AnalysisPluginTest
 from ..code.YOUR_PLUGIN import AnalysisPlugin
  
  
-class Test_analysis_plugin_YOUR_PLUGIN_NAME(AnalysisPluginTest):
+class TestAnalysisPluginYOURPLUGINNAME(AnalysisPluginTest):
  
     PLUGIN_NAME = 'YOUR_PLUGIN_NAME'
  
