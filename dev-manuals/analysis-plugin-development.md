@@ -45,7 +45,7 @@ A basic install.sh shall look like this.
 #!/usr/bin/env bash
 
 # change cwd to current file's directory
-cd "$( dirname "${BASH_SOURCE[0]}" )" 
+cd "$( dirname "${BASH_SOURCE[0]}" )" || exit 1 
 
 echo "------------------------------------"
 echo "       SOME MEANINGFUL TITLE        "
@@ -175,7 +175,7 @@ from test.unit.analysis.analysis_plugin_test_class import AnalysisPluginTest
 from ..code.YOUR_PLUGIN import AnalysisPlugin
  
  
-class test_analysis_plugin_YOUR_PLUGIN_NAME(AnalysisPluginTest):
+class Test_analysis_plugin_YOUR_PLUGIN_NAME(AnalysisPluginTest):
  
     PLUGIN_NAME = 'YOUR_PLUGIN_NAME'
  
@@ -205,7 +205,7 @@ from pathlib import Path
 
 from common_helper_files import get_dir_of_file
 
-TEST_DATA_DIR = str(Path(Path(__file__).parent, 'data'))
+TEST_DATA_DIR = Path(Path(__file__).parent / 'data')
 ```
 
 ## 2. Write yara-based analysis plugin
