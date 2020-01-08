@@ -201,7 +201,8 @@ Note that by running the default tests (simply calling `pytest` from your FACT_c
 This folder shall contain any additional files, that are needed for your tests.
 You can address this folder using the following code in your test code file.
 ```python
-import os
+from pathlib import Path
+
 from common_helper_files import get_dir_of_file
 
 TEST_DATA_DIR = str(Path(Path(__file__).parent, 'data'))
