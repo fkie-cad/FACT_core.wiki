@@ -94,7 +94,7 @@ class AnalysisPlugin(AnalysisBasePlugin):
     DEPENDENCIES = [LIST_OF_PLUG-IN_NAMES_THAT_THIS_PLUGIN_RELYS ON] 
     VERSION = 'x.x'
  
-    def __init__(self, plugin_adminstrator, config=None, recursive=True):
+    def __init__(self, plugin_administrator, config=None, recursive=True):
         '''
         recursive flag: If True recursively analyze included files
         '''
@@ -102,7 +102,7 @@ class AnalysisPlugin(AnalysisBasePlugin):
  
         # additional init stuff can go here
  
-        super().__init__(plugin_adminstrator, config=config, recursive=recursive, plugin_path=__file__)
+        super().__init__(plugin_administrator, config=config, recursive=recursive, plugin_path=__file__)
  
     def process_object(self, file_object):
         '''
@@ -230,8 +230,8 @@ class AnalysisPlugin(YaraBasePlugin):
     VERSION = 'x.x'
     FILE = __file__
 
-    def __init__(self, plugin_adminstrator, config=None, recursive=True):
-        super().__init__(plugin_adminstrator, config=config, recursive=recursive, plugin_path=__file__)
+    def __init__(self, plugin_administrator, config=None, recursive=True):
+        super().__init__(plugin_administrator, config=config, recursive=recursive, plugin_path=__file__)
 ``` 
 
 3. Done!
