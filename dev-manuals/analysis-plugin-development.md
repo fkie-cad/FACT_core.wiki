@@ -153,7 +153,7 @@ You can use the following code to get the absolute path of the internal director
 from pathlib import Path
 import sys
 
-INTERAL_DIRECTORY = sys.path.append(str(Path(Path(__file__).parent.parent, 'internal')))
+INTERAL_DIRECTORY = sys.path.append(str(Path(__file__).parent.parent / 'internal'))
 sys.path.append(INTERNAL_DIRECTORY)
 ```
 The last line is used to add the internal directory to your python path.
@@ -205,7 +205,7 @@ from pathlib import Path
 
 from common_helper_files import get_dir_of_file
 
-TEST_DATA_DIR = Path(Path(__file__).parent / 'data')
+TEST_DATA_DIR = Path(__file__).parent / 'data'
 ```
 
 ## 2. Write yara-based analysis plugin
