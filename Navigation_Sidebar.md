@@ -1,22 +1,26 @@
-### FACT Setup
+## FACT Wiki
 
-1. [Installation Markdown](https://github.com/fkie-cad/FACT_core/blob/master/INSTALL.md)
-2. [Troubleshooting](https://github.com/fkie-cad/FACT_core/wiki/troubleshooting-installation)
-3. [Authentication](https://github.com/fkie-cad/FACT_core/wiki/Authentication)
-4. [radare2 Integration](https://github.com/fkie-cad/FACT_core/wiki/radare-integration)
+[Home](https://github.com/fkie-cad/FACT_core/wiki)
+
+### Setup
+
+- [Installation Markdown](https://github.com/fkie-cad/FACT_core/blob/master/INSTALL.md)
+- [Troubleshooting](https://github.com/fkie-cad/FACT_core/wiki/troubleshooting-installation)
+- [Authentication](https://github.com/fkie-cad/FACT_core/wiki/Authentication)
+- [radare2 Integration](https://github.com/fkie-cad/FACT_core/wiki/radare-integration)
 
 
-### FACT Development
+### Development
 
-0. [Coding Guidelines](https://github.com/fkie-cad/FACT_core/wiki/coding-guidelines)
-1. [Unpack Plugins](https://github.com/fkie-cad/FACT_core/wiki/unpacker-plugin-development)
-2. [Analysis Plugins](https://github.com/fkie-cad/FACT_core/wiki/analysis-plugin-development)
-3. [Compare Plugins](https://github.com/fkie-cad/FACT_core/wiki/compare-plugin-development)
-4. [Data Structures](https://github.com/fkie-cad/FACT_core/wiki/data-structures)
-5. [Known Vulnerabilities](https://github.com/fkie-cad/FACT_core/wiki/Known_Vulnerability_Rules)
+- [Coding Guidelines](https://github.com/fkie-cad/FACT_core/wiki/coding-guidelines)
+- [Unpack Plugins](https://github.com/fkie-cad/FACT_core/wiki/unpacker-plugin-development)
+- [Analysis Plugins](https://github.com/fkie-cad/FACT_core/wiki/analysis-plugin-development)
+- [Compare Plugins](https://github.com/fkie-cad/FACT_core/wiki/compare-plugin-development)
+- [Data Structures](https://github.com/fkie-cad/FACT_core/wiki/data-structures)
+- [Known Vulnerabilities](https://github.com/fkie-cad/FACT_core/wiki/Known_Vulnerability_Rules)
 
-### FACT Usage
+### Usage
 
-1. [REST API](https://github.com/fkie-cad/FACT_core/wiki/rest-documentation)
-2. [Plugin Presets](https://github.com/fkie-cad/FACT_core/wiki/analysis-plugin-presets)
-3. [Troubleshooting](https://github.com/fkie-cad/FACT_core/wiki/troubleshooting-runtime)
+- [REST API](https://github.com/fkie-cad/FACT_core/wiki/rest-documentation)
+- [Plugin Presets](https://github.com/fkie-cad/FACT_core/wiki/analysis-plugin-presets)
+- [Troubleshooting](https://github.com/fkie-cad/FACT_core/wiki/troubleshooting-runtime)
