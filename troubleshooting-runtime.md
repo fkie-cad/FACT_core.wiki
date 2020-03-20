@@ -8,6 +8,20 @@ TypeError: execute_shell_command() got an unexpected keyword argument 'check'
 ```sh
 sudo -EH pip3 install --upgrade git+https://github.com/fkie-cad/common_helper_process.git
 ```
+------------------
+
+**Error**:  
+```sh
+AttributeError: module 'enum' has no attribute 'IntFlag'
+```
+**Solution:**  
+```sh
+sudo -EH pip3 uninstall enum34
+```
+**Explanation**:
+
+Since python 3.4 there's a standard library `enum` module, so we should uninstall [enum34](https://pypi.org/project/enum34/),
+which is no longer compatible with the `enum` in the standard library since `enum.IntFlag` was added in python 3.6.
 
 
 # Troubleshooting: Runtime
