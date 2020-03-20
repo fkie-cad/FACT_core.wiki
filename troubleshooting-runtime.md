@@ -16,7 +16,7 @@ AttributeError: module 'enum' has no attribute 'IntFlag'
 ```
 **Solution:**  
 ```sh
-sudo -EH pip3 uninstall enum34
+pip3 uninstall -y enum34
 ```
 **Explanation**:
 
