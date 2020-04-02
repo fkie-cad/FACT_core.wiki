@@ -12,7 +12,8 @@
 3. [Compare](#restcomparecompare_id)
 4. [Binary](#restbinaryuid)
 6. [Binary Search](#restbinary_searchsearch_id)
-5. [Authentication](#authentication)
+7. [System Status](#reststatus)
+8. [Authentication](#authentication)
 
 In accordance to best practices in HTTP API design, the **FACT** REST API has recently been changed to be more streamlined, partly by reducing the number of endpoints to four: _/firmware_, _/file\_objects_, _/binary_ and _/compare_.
 The _firmware_ and _file\_object_ endpoints support a common set of parameters: _query_, _offset_ and _limit_.
@@ -246,6 +247,77 @@ The results have the form:
 #### Curl Sample
 ```bash
 curl -X GET 127.0.0.1:5000/rest/binary_search/77479d57ad4c24cc471413147e1eb456915cde22ae07a3c2761d95d1eb5d9545_1533566955.8252065
+```
+
+## /rest/status
+
+Request the system status of FACT.
+
+### GET
+
+Request a json document showing the system state of FACT, similar to the system health page of the GUI.
+The response contains the binary in base64 encoding as well as the SHA-256 sum of the binary as checksum and the original name of the file.
+
+The results have the form:
+```python
+{
+    "status": 0,
+    "timestamp": 1585810371
+    "request_resource": "/rest/status",
+    "plugins": {
+        "binwalk": {
+            "description": "binwalk signature and entropy analysis",
+            "version": "0.5.2"
+        },
+        [...]
+    },
+    "system_status": {
+        "backend": {
+            "_id": "backend",
+            "last_update": 1585810370.731242,
+            "name": "backend",
+            "platform": {
+                "fact_version": "3.1-dev",
+                "os": "Ubuntu 18.04",
+                "python": "3.6.9"
+            },
+            "status": "online",
+            "system": {
+                "cpu_cores": 8,
+                "disk_percent": 29.8,
+                "load_average": "0.4, 0.45, 0.33",
+                "memory_percent": 18.0,
+                [...]
+            },
+            "unpacking": {
+                "unpacking_queue": 0
+            }
+            "analysis": {
+                "analysis_main_scheduler": 0,
+                "plugins": {
+                    "binwalk": {
+                        "active": 0,
+                        "queue": 0
+                    },
+                    [...]
+                }
+            },
+        },
+        "database": {
+            "_id": "database",
+            [...]
+        },
+        "frontend": {
+            "_id": "frontend",
+            [...]
+        }
+    },
+}
+```
+
+**Curl Sample:**
+```bash
+curl http://localhost:5000/rest/status -X GET
 ```
 
 ## Authentication
