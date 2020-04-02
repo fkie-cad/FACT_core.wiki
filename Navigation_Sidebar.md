@@ -1,4 +1,8 @@
+<img src="https://raw.githubusercontent.com/fkie-cad/FACT_core/master/src/web_interface/static/FACT_smaller.png" alt="FACT Logo" style="max-width: 300px;" />
+
 ## FACT Wiki
+
+
 
 [Home](https://github.com/fkie-cad/FACT_core/wiki)
 
