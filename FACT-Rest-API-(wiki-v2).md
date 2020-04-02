@@ -192,3 +192,87 @@ curl http://localhost:5000/rest/compare -X PUT -H "Content-Type: application/jso
 ```bash
 curl 'http://localhost:5000/rest/compare/6a4cba6f73a25f179e4d42460e9383ba499f93e12a9d6d81a7bdf0ea9d936a13_566112;f432dcff65513707659d2d6f3dbd43eefcc580b8c1a48cd3c1ef17a51d71cbb3_564500' -X GET
 ```
+
+
+## /rest/binary/\<uid\>
+
+Request the binary of a given Firmware or FileObject.
+
+### GET
+
+Request a binary by providing the uid of the corresponding object in the URL.
+
+
+ Parameter | Effect | Data format | Example
+---------- | ------ | ----------- | --------
+ tar | Get tar.gz packed contents of target | boolean [true, false] | `tar=true`
+
+The response contains the binary in base64 encoding as well as the SHA-256 sum of the binary as checksum and the original name of the file:
+
+```python
+{  
+    "SHA256": <string>,     # SHA-256 checksum of raw binary (not of base64 encoding)
+    "binary": <string>,     # base64 representation of the binary
+    "file_name": <string>,  # original name of the downloaded file
+    "request":{  
+        "uid": <string>     # the requested uid
+    },
+    "request_resource": "/rest/binary",
+    "status": 0,            # 0 for success, 1 for an error
+    "timestamp": <integer>  # linux timestamp of request
+}
+```
+
+**Curl Sample:**
+```bash
+curl http://localhost:5000/rest/binary/ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31 -X GET
+```
+
+## /rest/binary_search[/\<search\_id\>]
+
+Start a binary search on the binary database (or optionally on a single firmware) and fetch the results.
+
+### POST
+
+Start a binary search on the binary database by providing a set of YARA rules in the request data.
+The request data should have the form:
+```python
+{
+  "rule_file": <string>,  # a string containing the YARA rules
+  "uid": <string>         # optional: the firmware UID
+}
+```
+The UID is optional and only needs to be included if the search should be executed on the files of a single firmware.
+
+The response data contains a `search_id` which is used to fetch the search results. 
+The POST only initiates the search.
+In order to get the search results, please use the GET interface.
+
+#### Curl Sample
+```bash
+curl 127.0.0.1:5000/rest/binary_search -X POST -d '{"rule_file": "rule rulename {strings: $a = \"OpenSSL\" condition: $a }", "uid": "715947e9e69aefcde3c09fe0b769a7210b0646b542bd8d958e3902eacb661ca7_2551176"}' -H "Content-Type: application/json"
+```
+
+### GET
+
+Get the results of a previously initiated binary search.
+The `search_id` (provided by the POST request) is needed to fetch the corresponding search result.
+The result of the search request can only be fetched once. 
+After this, the search needs to be started again.
+
+The results have the form:
+```python
+{
+    'binary_search_results': {
+        '<rule_name_1>': ['<matching_uid_1>', ...],
+        '<rule_name_2>': [...], 
+        ...
+    },
+    ...
+}
+```
+
+#### Curl Sample
+```bash
+curl -X GET 127.0.0.1:5000/rest/binary_search/77479d57ad4c24cc471413147e1eb456915cde22ae07a3c2761d95d1eb5d9545_1533566955.8252065
+```
