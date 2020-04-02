@@ -276,3 +276,83 @@ The results have the form:
 ```bash
 curl -X GET 127.0.0.1:5000/rest/binary_search/77479d57ad4c24cc471413147e1eb456915cde22ae07a3c2761d95d1eb5d9545_1533566955.8252065
 ```
+
+## /rest/status
+
+Request the system status of FACT.
+
+### GET
+
+Request a json document showing the system state of FACT, similar to the system health page of the GUI.
+
+The results have the form:
+```python
+{
+    "status": 0,
+    "timestamp": 1585810371
+    "request_resource": "/rest/status",
+    "plugins": {
+        "binwalk": {
+            "description": "binwalk signature and entropy analysis",
+            "version": "0.5.2"
+        },
+        [...]
+    },
+    "system_status": {
+        "backend": {
+            "_id": "backend",
+            "last_update": 1585810370.731242,
+            "name": "backend",
+            "platform": {
+                "fact_version": "3.1-dev",
+                "os": "Ubuntu 18.04",
+                "python": "3.6.9"
+            },
+            "status": "online",
+            "system": {
+                "cpu_cores": 8,
+                "disk_percent": 29.8,
+                "load_average": "0.4, 0.45, 0.33",
+                "memory_percent": 18.0,
+                [...]
+            },
+            "unpacking": {
+                "unpacking_queue": 0
+            }
+            "analysis": {
+                "analysis_main_scheduler": 0,
+                "plugins": {
+                    "binwalk": {
+                        "active": 0,
+                        "queue": 0
+                    },
+                    [...]
+                }
+            },
+        },
+        "database": {
+            "_id": "database",
+            [...]
+        },
+        "frontend": {
+            "_id": "frontend",
+            [...]
+        }
+    },
+}
+```
+
+**Curl Sample:**
+```bash
+curl http://localhost:5000/rest/status -X GET
+```
+
+## Authentication
+
+If the authentication option is enabled in the configuration, each REST request has to be accompanied by an API key in the HTTP header. For more information regarding the authentication in general and which function needs what level of privilege see [FACT authentication](https://github.com/fkie-cad/FACT_core/wiki/Authentication).
+
+If your user has been given the exemplary key `ABCDEFG=` a request to the `/rest/binary` endpoint in accordance to the  example given above would look like:
+
+```bash
+curl http://localhost:5000/rest/binary/ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31 -X GET --header 'Authorization: ABCDEFG=' -L
+```
