@@ -256,7 +256,6 @@ Request the system status of FACT.
 ### GET
 
 Request a json document showing the system state of FACT, similar to the system health page of the GUI.
-The response contains the binary in base64 encoding as well as the SHA-256 sum of the binary as checksum and the original name of the file.
 
 The results have the form:
 ```python
