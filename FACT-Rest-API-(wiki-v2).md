@@ -13,7 +13,8 @@
 4. [Binary](#restbinaryuid)
 6. [Binary Search](#restbinary_searchsearch_id)
 7. [System Status](#reststatus)
-8. [Authentication](#authentication)
+8. [Missing Analyses](#restmissing)
+9. [Authentication](#authentication)
 
 In accordance to best practices in HTTP API design, the **FACT** REST API has recently been changed to be more streamlined, partly by reducing the number of endpoints to four: _/firmware_, _/file\_objects_, _/binary_ and _/compare_.
 The _firmware_ and _file\_object_ endpoints support a common set of parameters: _query_, _offset_ and _limit_.
@@ -94,6 +95,7 @@ If a single firmware is requested, the result is of the form:
  limit | number of results (paging) | integer (0 to ignore) | `limit=5`
  query | MongoDB style query (see advanced search) | json document | `{"device_class": "Router"}`
  recursive | Requires query. Query for parent firmware of matching objects | boolean [true, false] | `recursive=true`
+ inverted | Requires query and recursive. Query for parent firmware that does not include the matching objects | boolean [true, false] | `inverted=true`
 
 Requests on the complete database are responded similar:
 
@@ -346,6 +348,35 @@ The results have the form:
 ```bash
 curl http://localhost:5000/rest/status -X GET
 ```
+
+## /rest/missing
+
+Search for:
+- Missing files: Files whose UID is contained in the `files_included` of some object but that are not found in the database
+- Missing analyses: File objects that are lacking analyses which were performed on their parent firmware
+
+The results have the form:
+```python
+{
+    "missing_files": {
+        "<Parent FW/FO UID>": ["<missing file 1 UID>", ...],
+        ...
+    },
+    "missing_analyses": {
+        "<Root FW UID>": ["<file 1 missing analysis UID>", ...],
+        ...
+    },
+    "request_resource": "/rest/missing",
+    "status": 0,            # 0 for success, 1 for an error
+    "timestamp": <integer>  # linux timestamp of request
+}
+```
+
+**Curl Sample:**
+```bash
+curl http://localhost:5000/rest/missing -X GET
+```
+
 
 ## Authentication
 
