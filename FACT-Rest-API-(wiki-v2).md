@@ -351,6 +351,10 @@ curl http://localhost:5000/rest/status -X GET
 
 ## /rest/missing
 
+Search the database for missing entries.
+
+### GET
+
 Search for:
 - Missing files: Files whose UID is contained in the `files_included` of some object but that are not found in the database
 - Missing analyses: File objects that are lacking analyses which were performed on their parent firmware
