@@ -12,6 +12,10 @@ The API offers a number of URL parameters to go with GET requests. The parameter
 
 Note :warning: that the API is not versioned and thus subject to change. We try to issue timely deprecation warnings before a field or endpoint is to be removed.
 
+## General example
+
+[![asciicast](https://asciinema.org/a/qQI2l1HgJADKHohQJ4qwtPfZV.svg)](https://asciinema.org/a/qQI2l1HgJADKHohQJ4qwtPfZV)
+
 ## Endpoints
 1. [Firmware](#restfirmwareuid)
 2. [FileObject](#restfile_objectuid)
