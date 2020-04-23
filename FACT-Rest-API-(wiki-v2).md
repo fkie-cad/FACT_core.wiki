@@ -1,12 +1,18 @@
-# FACT - REST API
+# FACT - rest API
 
-:no_entry_sign: **Caution**: The API is subject to change. This document is updated regularly but differences might still exist.
+The FACT rest API intends to offer close to 100 % functionality of FACT in a script-able and integrate-able interface. The API does not comply with all REST guidelines perfectly, but aims to allow understandable and efficient interfacing.
 
-:no_entry_sign: **Caution**: All data must be sent to the server as `application/json`.  
+All data send as message body and all data received from the API is of `application/json` format. This allows easy integration into most programming languages, most commonly *javascript* and *python*. Since **json** does not support binary data, all binary data is additionally encoded in **base64**. 
 
-:no_entry_sign: **Caution**: Binary data must be *base64* encoded.
+The API offers a number of URL parameters to go with GET requests. The parameters for each endpoint are listed via tables at the beginning of the endpoint descriptions below. They come with a usage example, but there will be a handful of usage examples listed after the introduction. Aside from the URL parameters the following descriptions provide information on each endpoint regarding:
 
-## Index
+- What it's for
+- How to use it
+- What the response looks like
+
+Note :warning: that the API is not versioned and thus subject to change. We try to issue timely deprecation warnings before a field or endpoint is to be removed.
+
+## Endpoints
 1. [Firmware](#restfirmwareuid)
 2. [FileObject](#restfile_objectuid)
 3. [Compare](#restcomparecompare_id)
