@@ -1,6 +1,6 @@
-# FACT - rest API
+# Rest API
 
-The FACT rest API intends to offer close to 100 % functionality of FACT in a script-able and integrate-able interface. The API does not comply with all REST guidelines perfectly, but aims to allow understandable and efficient interfacing.
+The FACT Rest API intends to offer close to 100 % functionality of FACT in a script-able and integrate-able interface. The API does not comply with all REST guidelines perfectly, but aims to allow understandable and efficient interfacing.
 
 All data send as message body and all data received from the API is of `application/json` format. This allows easy integration into most programming languages, most commonly *javascript* and *python*. Since **json** does not support binary data, all binary data is additionally encoded in **base64**. 
 
@@ -11,6 +11,25 @@ The API offers a number of URL parameters to go with GET requests. The parameter
 - What the response looks like
 
 Note :warning: that the API is not versioned and thus subject to change. We try to issue timely deprecation warnings before a field or endpoint is to be removed.
+
+### Errors
+
+All errors in processing a request to one of the listed endpoints result in an error message of the form:
+
+```python
+{
+    "error_message": <string>,               # Reason for the error
+    "request": {                             # List of (supported) parameters in the request
+        "limit": null,
+        "offset": null
+    },
+    "request_resource": "/rest/firmware",    # Targeted endpoint
+    "status": 1,                             # 1 signifies error, 0 for all successful requests
+    "timestamp": 1587639454                  # Unix timestamp of request
+}
+```
+
+Successful messages will basically look the same, aside from `status` being `0` and no `error_message` key being present. In place of the error message successes will typically have an additional field containing requested information or processing feedback.
 
 ## General example
 
@@ -86,7 +105,7 @@ curl -X PUT 'http://localhost:5000/rest/firmware/1754689233cfa0d65e27718529c0a94
 
 ### GET
 
-Either request a single firmware by supplying the /[uid] parameter in the URL or browse the complete firmware database. For the latter use query, offset and limit to reduce the number of results.
+Either request a single firmware by supplying the /[uid] parameter in the URL or browse the complete firmware database.
 
 If a single firmware is requested, the result is of the form:
 
@@ -101,17 +120,32 @@ If a single firmware is requested, the result is of the form:
     }
 }
 ```
+The default is to not aggregate summaries for the requested firmware. If you want to list summaries for the applied analysis plugins you have to add the *summary* parameter to the request.
 
  Parameter | Effect | Data format | Example
 ---------- | ------ | ----------- | --------
  summary | include summary in result | boolean [true, false] | `summary=true`
+
+**Curl Sample:** (Single Firmware)
+```bash
+curl 'http://localhost:5000/rest/firmware/e692eca8505b0f4a3572d4d42940c6d5706b8aabec6ad1914bd4d733be9dfecf_25221120' -X GET
+```
+
+To list all firmware in the database, or query a subset, access `/rest/firmware` without a uid. To subset the database you can either page results using *offset* and *limit* or use a mongo syntax *query* for arbitrary subsets. A primer on the query syntax is embedded into the Web UI on the advanced search page.
+
+Especially for analysis based subsets, matching based on included objects is more useful. For that, apply the *recursive* flag. Using *recursive* you can get all firmware including at least one file that matches the given query. This can further be combined with *inverted*. *inverted* and *recursive* combined result in a list of all firmware that does not include a single file matching the given *query*.
+
+Here is the list of all applicable parameters:
+
+ Parameter | Effect | Data format | Example
+---------- | ------ | ----------- | --------
  offset | offset of results (paging) | integer (0 to ignore) | `offset=10`
  limit | number of results (paging) | integer (0 to ignore) | `limit=5`
  query | MongoDB style query (see advanced search) | json document | `{"device_class": "Router"}`
  recursive | Requires query. Query for parent firmware of matching objects | boolean [true, false] | `recursive=true`
  inverted | Requires query and recursive. Query for parent firmware that does not include the matching objects | boolean [true, false] | `inverted=true`
 
-Requests on the complete database are responded similar:
+Responses to firmware database queries look like this:
 
 ```python
 {
@@ -122,23 +156,19 @@ Requests on the complete database are responded similar:
     "request": {
         "offset": <integer>,      # 0 if not used  
         "limit": <integer>,       # 0 if not used
-        "query": <json_document>  # empty if not used 
+        "query": <json_document>, # empty if not used 
+        "recursive": <boolean>,   # false if not used  
+        "inverted": <boolean>     # false if not used  
     }
 }
 ```
 
-In case of an error, the _uids_ or _firmware_ field respectively will be replaced again by an _error\_message_ field.
-To get a full summary of the analyses when requesting a single firmware, add the URL parameter `summary=true` to your request.
-
 **Curl Sample:** (Multiple Firmware objects)
+
 ```bash
 curl 'http://localhost:5000/rest/firmware?limit=3&offset=5' -X GET -G --data-urlencode 'query={"device_class": "Router"}'
 ```
 
-**Curl Sample:** (Single Firmware)
-```bash
-curl 'http://localhost:5000/rest/firmware/e692eca8505b0f4a3572d4d42940c6d5706b8aabec6ad1914bd4d733be9dfecf_25221120' -X GET
-```
 ## /rest/file\_object[/\<uid\>]
 
 Browse the database file objects or request specific file.
