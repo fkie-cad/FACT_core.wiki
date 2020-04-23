@@ -1,6 +1,4 @@
-# Rest API
-
-The FACT Rest API intends to offer close to 100 % functionality of FACT in a script-able and integrate-able interface. The API does not comply with all REST guidelines perfectly, but aims to allow understandable and efficient interfacing.
+The FACT **Rest API** intends to offer close to 100 % functionality of FACT in a script-able and integrate-able interface. The API does not comply with all REST guidelines perfectly, but aims to allow understandable and efficient interfacing.
 
 All data send as message body and all data received from the API is of `application/json` format. This allows easy integration into most programming languages, most commonly *javascript* and *python*. Since **json** does not support binary data, all binary data is additionally encoded in **base64**. 
 
@@ -171,31 +169,39 @@ curl 'http://localhost:5000/rest/firmware?limit=3&offset=5' -X GET -G --data-url
 
 ## /rest/file\_object[/\<uid\>]
 
-Browse the database file objects or request specific file.
+Browse the file database or request specific file.
 
 ### GET  
 
-The /file\_object endpoint works exactly like the GET part of the /firmware endpoint. It allows requesting a specific FileObject by providing the [uid] parameter in the URL as well as browsing the database by applying _query_, _limit_ and _offset_.
+The /file\_object endpoint works similar to the GET part of the /firmware endpoint. Instead of firmware this endpoint directly requests the included files. It allows to either request a specific file by providing the [uid] parameter in the URL or browse the database by applying _query_ and/or _limit_ and _offset_.
+
+The only parameter applicable to the single file request is *summary*, which like for the firmware endpoint, includes summary lists for the applied plugins. This defaults to `false`.
 
  Parameter | Effect | Data format | Example
 ---------- | ------ | ----------- | --------
  summary | include summary in result | boolean [true, false] | `summary=true`
+
+For possible responses see the /firmware endpoint. The only difference is that the _firmware_ field in the single response is called _file\_object_ instead.
+
+**Curl Sample:** (Single File)
+```bash
+curl 'http://localhost:5000/rest/file_object/6afa145520c15df916818997fd87202e8472141bb2ecf4869710cb026f15f9f8_28' -X GET
+```
+
+The usage of the browsing feature on files is also similar to /firmware.
+For explanation of the parameters see the documentation above. The supported parameters are:
+
+ Parameter | Effect | Data format | Example
+---------- | ------ | ----------- | --------
  offset | offset of results (paging) | integer (0 to ignore) | `offset=10`
  limit | number of results (paging) | integer (0 to ignore) | `limit=5`
  query | MongoDB style query (see advanced search) | json document | `{"device_class": "Router"}`
 
-
-For possible responses see the /firmware endpoint. The only difference is that the _firmware_ field in the single response is called _file\_object_ instead.
-
-**Curl Sample:** (Multiple FileObjects)
+**Curl Sample:** (Multiple Files)
 ```bash
 curl 'http://localhost:5000/rest/file_object?limit=100' -G --data-urlencode 'query={"size": 512}' -X GET
 ```
 
-**Curl Sample:** (Single FileObject)
-```bash
-curl 'http://localhost:5000/rest/file_object/6afa145520c15df916818997fd87202e8472141bb2ecf4869710cb026f15f9f8_28' -X GET
-```
 
 ## /rest/compare[/\<compare\_id\>]
 
