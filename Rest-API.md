@@ -252,14 +252,13 @@ Request the binary of a given Firmware or FileObject.
 
 ### GET
 
-Request a binary by providing the uid of the corresponding object in the URL.
-
+Request a binary by providing the uid of the corresponding object in the URL. You can alternatively use the *tar* parameter on the request to get the target archive as its content repacked into a .tar.gz.
 
  Parameter | Effect | Data format | Example
 ---------- | ------ | ----------- | --------
  tar | Get tar.gz packed contents of target | boolean [true, false] | `tar=true`
 
-The response contains the binary in base64 encoding as well as the SHA-256 sum of the binary as checksum and the original name of the file:
+The response contains the binary or .tar.gz in base64 encoding as well as the SHA-256 sum of the binary as checksum and the original name of the file:
 
 ```python
 {  
