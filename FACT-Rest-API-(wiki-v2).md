@@ -26,11 +26,6 @@ Note :warning: that the API is not versioned and thus subject to change. We try 
 8. [Missing Analyses](#restmissing)
 9. [Authentication](#authentication)
 
-In accordance to best practices in HTTP API design, the **FACT** REST API has recently been changed to be more streamlined, partly by reducing the number of endpoints to four: _/firmware_, _/file\_objects_, _/binary_ and _/compare_.
-The _firmware_ and _file\_object_ endpoints support a common set of parameters: _query_, _offset_ and _limit_.
-* _query_ offers a way of subsetting the requested resources, analogous to the Web-UIs advanced search.
-* _offset_ and _limit_ can be used for paging. ?skip=100&limit=10 will give results 101 to 110 for the given request.
-
 ## /rest/firmware[/\<uid\>]
 Upload a firmware and query the firmware database.
 
@@ -54,12 +49,6 @@ Post without further parameters. The HTTP body shall contain a json document of 
 }
 ```
 
-The following parameters can be applied for this request:
-
- Parameter | Effect | Data format | Example
----------- | ------ | ----------- | --------
- update | update firmware | json list containing plug in names | `update=["cpu_architecture"]`
-
 Note again, that the binary has to be a base64 string representing the raw binary you want to submit.
 The response, also a json document is of the form:
 
@@ -78,6 +67,21 @@ in case of an error, the _uid_ will not be present, instead an _error\_message_ 
 **Curl Sample:**
 ```bash
 curl http://localhost:5000/rest/firmware -X PUT -H "Content-Type: application/json" -d '{"vendor": "AVM", "device_class": "Router", "file_name": "rest_test.txt", "requested_analysis_systems": ["file_type", "file_hashes"], "binary": "dGVzdDEyMzQgdGhpcyBpcyBzb21lIHRlc3QgZmlsZQ==", "device_name": "rest_test", "firmware_version": "1", "release_date": "2011-01-01", "tags": "tag1,tag2"}'
+```
+
+**Firmware analysis update**
+
+You can use this endpoint with PUT to update your firmware analysis. 
+By using the following parameter, the listed analysis plugins are updated or added for all files in the database:
+
+ Parameter | Effect | Data format | Example
+---------- | ------ | ----------- | --------
+ update | update firmware | json list containing plug in names | `update=["cpu_architecture"]`
+
+**Curl sample:**
+
+```bash
+curl -X PUT 'http://localhost:5000/rest/firmware/1754689233cfa0d65e27718529c0a94a7b2072775c6099fefc00eb41e70f6f71_73584640' -G --data-urlencode 'update=["software_components", "cpu_architecture"]'
 ```
 
 ### GET
