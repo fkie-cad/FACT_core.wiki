@@ -25,6 +25,6 @@
 
 ### Usage
 
-- [REST API](https://github.com/fkie-cad/FACT_core/wiki/rest-documentation)
+- [REST API](https://github.com/fkie-cad/FACT_core/wiki/Rest-API)
 - [Plugin Presets](https://github.com/fkie-cad/FACT_core/wiki/analysis-plugin-presets)
 - [Troubleshooting](https://github.com/fkie-cad/FACT_core/wiki/troubleshooting-runtime)
