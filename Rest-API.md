@@ -8,7 +8,7 @@ The API offers a number of URL parameters to go with GET requests. The parameter
 - How to use it
 - What the response looks like
 
-Note :warning: that the API is not versioned and thus subject to change. We try to issue timely deprecation warnings before a field or endpoint is to be removed.
+:warning: The API is not versioned and thus subject to change. We try to issue timely deprecation warnings before a field or endpoint is to be removed.
 
 ### Errors
 
@@ -48,7 +48,7 @@ Upload a firmware and query the firmware database.
 
 ### PUT
 
-❗️ From version 2.5 there is a new field "device_part".  
+:warning: From version 2.5 there is a new field "device_part".  
 Post without further parameters. The HTTP body shall contain a json document of the following structure:
 
 ```python
@@ -66,8 +66,8 @@ Post without further parameters. The HTTP body shall contain a json document of 
 }
 ```
 
-Note again, that the binary has to be a base64 string representing the raw binary you want to submit.
-The response, also a json document is of the form:
+:warning: Remember: The binary has to be a base64 string representing the raw binary you want to submit.
+The response is of the form:
 
 ```python
 {
@@ -79,7 +79,7 @@ The response, also a json document is of the form:
 }
 ```
 
-in case of an error, the _uid_ will not be present, instead an _error\_message_ will be given. Also the status field will be 1.
+In case of an error, the _uid_ will not be present, instead an _error\_message_ will be given. Also the status field will be 1.
 
 **Curl Sample:**
 ```bash
@@ -131,7 +131,7 @@ curl 'http://localhost:5000/rest/firmware/e692eca8505b0f4a3572d4d42940c6d5706b8a
 
 To list all firmware in the database, or query a subset, access `/rest/firmware` without a uid. To subset the database you can either page results using *offset* and *limit* or use a mongo syntax *query* for arbitrary subsets. A primer on the query syntax is embedded into the Web UI on the advanced search page.
 
-Especially for analysis based subsets, matching based on included objects is more useful. For that, apply the *recursive* flag. Using *recursive* you can get all firmware including at least one file that matches the given query. This can further be combined with *inverted*. *inverted* and *recursive* combined result in a list of all firmware that does not include a single file matching the given *query*.
+Especially for analysis based subsets, matching based on included objects is more useful. To do so, apply the *recursive* flag. Using *recursive* you can get all firmware including at least one file matching the given query. This can further be combined with *inverted*. *inverted* and *recursive* combined result in a list of all firmware that does not include a single file matching the given *query*.
 
 Here is the list of all applicable parameters:
 
@@ -233,7 +233,7 @@ The response will contain a _status_ field among others. If the status is 1 an _
 
 ### GET
 
-A compare result can be requested by GET request on the /rest/compare/\<compare_id\> endpoint, by providing a semicolon seperated list of uids as compare\_id (see example below). The reponse will contain a json_document with the compare result, along with the fields _status_, _timestamp_, _request\_resource_ and _request_ as meta data.
+A compare result can be requested by GET request on the /rest/compare/\<compare_id\> endpoint, by providing a semicolon separated list of uids as compare\_id (see example below). The response will contain a json_document with the compare result, along with the fields _status_, _timestamp_, _request\_resource_ and _request_ as meta data.
 
 **Curl Sample:** (PUT)
 ```bash
@@ -435,7 +435,7 @@ curl http://localhost:5000/rest/missing -X GET
 
 If the authentication option is enabled in the configuration, each REST request has to be accompanied by an API key in the HTTP header. For more information regarding the authentication in general and which function needs what level of privilege see [FACT authentication](https://github.com/fkie-cad/FACT_core/wiki/Authentication).
 
-If your user has been given the exemplary key `ABCDEFG=` a request to the `/rest/binary` endpoint in accordance to the  example given above would look like:
+If your user has been given the exemplary key `ABCDEFG=` a request to the `/rest/binary` endpoint in accordance to the  example given above would look like this:
 
 ```bash
 curl http://localhost:5000/rest/binary/ceb0b13da1e765ec105460cf68367b78ed78b99fcbdd7654999a07b5b87e8f16_31 -X GET --header 'Authorization: ABCDEFG=' -L
