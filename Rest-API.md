@@ -4,7 +4,7 @@ All data send as message body and all data received from the API is of `applicat
 
 The API offers a number of URL parameters to go with GET requests. The parameters for each endpoint are listed via tables at the beginning of the endpoint descriptions below. They come with a usage example, but there will be a handful of usage examples listed after the introduction. Aside from the URL parameters the following descriptions provide information on each endpoint regarding:
 
-- What it's for
+- What it is for
 - How to use it
 - What the response looks like
 
