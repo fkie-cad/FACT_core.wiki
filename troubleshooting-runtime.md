@@ -28,4 +28,21 @@ which is no longer compatible with the `enum` in the standard library since `enu
 
 ## Unexpected Errors During Firmware Analysis
 This most likley happens if you ran out of memory at some point. Check your swap utilizing `$free`. If there is data in your swap, it is in indicator that the out of memory situation occured.  
-**Solution:** Try to reduce the `[Expert-Setting] -> unpack_throttle_limit` option in `src/config/main.cfg`. This might slow down the analysis speed, but reduces the amount of memory used by FACT.
+**Solution:** Try to reduce the `[Expert-Setting] -> unpack_throttle_limit` option in `src/config/main.cfg`. This might slow down the analysis speed, but reduces the amount of memory used by FACT.  
+If you have a one system setup your Mongo database might cause an additional problem.
+You can limit the database cache size to prevent short commings.
+Use this `mongod.conf` file and adjust the `cacheSizeGB` value. A quarter of your total amount of memory is a good point to start. 
+
+```
+storage:
+  dbPath: /media/data/fact_wt_mongodb
+  journal:
+    enabled: true
+  wiredTiger:
+    engineConfig:
+      cacheSizeGB: 4
+
+net:
+  port: 27018
+  bindIp: 127.0.0.1
+```
