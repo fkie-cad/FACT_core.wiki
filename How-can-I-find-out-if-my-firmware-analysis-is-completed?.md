@@ -1,5 +1,3 @@
-# How can I find out if my firmware analysis is completed?
-
 ## Using the Web Interface
 
 The easiest way to find out if an analysis is complete, is to look at the progress bars on the *System Health* page (Info -> System).
