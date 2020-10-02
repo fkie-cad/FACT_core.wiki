@@ -46,3 +46,7 @@ net:
   port: 27018
   bindIp: 127.0.0.1
 ```
+
+## How can I track my analysis progress using the REST API?
+
+See [this wiki page](https://github.com/fkie-cad/FACT_core/wiki/How-can-I-find-out-if-my-firmware-analysis-is-completed%3F) for details.
