@@ -39,9 +39,10 @@ Successful messages will basically look the same, aside from `status` being `0` 
 3. [Compare](#restcomparecompare_id)
 4. [Binary](#restbinaryuid)
 6. [Binary Search](#restbinary_searchsearch_id)
-7. [System Status](#reststatus)
-8. [Missing Analyses](#restmissing)
-9. [Authentication](#authentication)
+7. [Statistics](#reststatisticsstat_name)
+8. [System Status](#reststatus)
+9. [Missing Analyses](#restmissing)
+10. [Authentication](#authentication)
 
 ## /rest/firmware[/\<uid\>]
 Upload a firmware and query the firmware database.
@@ -327,6 +328,32 @@ The results have the form:
 ```bash
 curl -X GET 127.0.0.1:5000/rest/binary_search/77479d57ad4c24cc471413147e1eb456915cde22ae07a3c2761d95d1eb5d9545_1533566955.8252065
 ```
+
+## /rest/statistics[/\<stat\_name\>]
+
+Query some or all the statistics of FACT.
+
+
+### GET
+
+Retrieves the statistics from the database as raw JSON data.
+The optional parameter `stats_name` can be used to only retrieve specific stats.
+The names of the individual stats can be taken from the results of this endpoints without specifying the parameter.
+
+The results have the structure:
+
+```python
+{
+    "<stat_name_1>": {
+        "<substat_name_1>": [[<stat_element_1_data>], ...],
+        "<substat_name_2>": [...], 
+        ...
+    },
+    "<stat_name_2>": {...},
+    ...
+}
+```
+
 
 ## /rest/status
 
