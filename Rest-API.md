@@ -345,56 +345,21 @@ The response is of the form::
 ```python
 {
    "architecture":{
-      "cpu_architecture":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "cpu_architecture":[[<stat_data>], ...]
    },
    "crypto_material":{
-      "crypto_material":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "crypto_material":[[<stat_data>], ...]
    },
    "elf_executable":{
-      "executable_stats":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "executable_stats":[[<stat_data>], ...]
    },
    "file_type":{
-      "file_types":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ],
-      "firmware_container":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "file_types":[[<stat_data>], ...],
+      "firmware_container":[[<stat_data>], ...]
    },
    "firmware_meta":{
-      "device_class":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ],
-      "vendor":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "device_class":[[<stat_data>], ...],
+      "vendor":[[<stat_data>], ...]
    },
    "general":{
       "average_file_size":"<float>",
@@ -407,80 +372,30 @@ The response is of the form::
       "total_firmware_size":"<int>"
    },
    "ips_and_uris":{
-      "ips_v4":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ],
-      "ips_v6":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ],
-      "uris":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "ips_v4":[[<stat_data>], ...],
+      "ips_v6":[[<stat_data>], ...],
+      "uris":[[<stat_data>], ...]
    },
    "known_vulnerabilities":{
-      "known_vulnerabilities":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "known_vulnerabilities":[[<stat_data>], ...]
    },
    "malware":{
-      "malware":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "malware":[[<stat_data>], ...]
    },
    "release_date":{
-      "date_histogram_data":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "date_histogram_data":[[<stat_data>], ...]
    },
    "software_components":{
-      "software_components":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "software_components":[[<stat_data>], ...]
    },
    "unpacking":{
       "average_packed_entropy":"<float>",
       "average_unpacked_entropy":"<float>",
-      "data_loss_file_types":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ],
+      "data_loss_file_types":[[<stat_data>], ...],
       "overall_data_loss_ratio":"<float>",
       "overall_unpack_ratio":"<float>",
-      "packed_file_types":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ],
-      "used_unpackers":[
-         [
-            "<stat_data>"
-         ],
-         "..."
-      ]
+      "packed_file_types":[[<stat_data>], ...],
+      "used_unpackers":[[<stat_data>], ...]
    }
 }
 ```
