@@ -337,21 +337,158 @@ Query some or all the statistics of FACT.
 ### GET
 
 Retrieves the statistics from the database as raw JSON data.
-The optional parameter `stats_name` can be used to only retrieve specific stats.
-The names of the individual stats can be taken from the results of this endpoints without specifying the parameter.
+To list all the available statistics in the database access `/rest/statistics`. 
+The optional parameter `stats_name` can be used to only retrieve a specifically chosen statistic.
 
-The results have the structure:
+The response is of the form::
 
 ```python
 {
-    "<stat_name_1>": {
-        "<substat_name_1>": [[<stat_element_1_data>], ...],
-        "<substat_name_2>": [...], 
-        ...
-    },
-    "<stat_name_2>": {...},
-    ...
+   "architecture":{
+      "cpu_architecture":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   },
+   "crypto_material":{
+      "crypto_material":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   },
+   "elf_executable":{
+      "executable_stats":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   },
+   "file_type":{
+      "file_types":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ],
+      "firmware_container":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   },
+   "firmware_meta":{
+      "device_class":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ],
+      "vendor":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   },
+   "general":{
+      "average_file_size":"<float>",
+      "average_firmware_size":"<float>",
+      "benchmark":"<float>",
+      "creation_time":"<float>",
+      "number_of_firmwares":"<int>",
+      "number_of_unique_files":"<int>",
+      "total_file_size":"<int>",
+      "total_firmware_size":"<int>"
+   },
+   "ips_and_uris":{
+      "ips_v4":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ],
+      "ips_v6":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ],
+      "uris":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   },
+   "known_vulnerabilities":{
+      "known_vulnerabilities":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   },
+   "malware":{
+      "malware":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   },
+   "release_date":{
+      "date_histogram_data":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   },
+   "software_components":{
+      "software_components":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   },
+   "unpacking":{
+      "average_packed_entropy":"<float>",
+      "average_unpacked_entropy":"<float>",
+      "data_loss_file_types":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ],
+      "overall_data_loss_ratio":"<float>",
+      "overall_unpack_ratio":"<float>",
+      "packed_file_types":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ],
+      "used_unpackers":[
+         [
+            "<stat_data>"
+         ],
+         "..."
+      ]
+   }
 }
+```
+```
+
+#### Curl Sample
+```bash
+curl -X GET 127.0.0.1:5000/rest/statistics
 ```
 
 
