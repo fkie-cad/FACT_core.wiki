@@ -336,74 +336,89 @@ Query some or all the statistics of FACT.
 
 ### GET
 
-Retrieves the statistics from the database as raw JSON data.  
-To list all the available statistics in the database access `/rest/statistics`.  
-The optional parameter `stats_name` can be used to only retrieve a specifically chosen statistic.  
+Retrieves all statistics or a particular statistic from the database as raw JSON data.  
+To list all the available statistics in the database access `/rest/statistics`.   
 
-The response is of the form:
+In case all statistics are requested, the result is of the form:
 
 ```python
 {
    "architecture":{
-      "cpu_architecture":[[<stat_data>], ...]
+      "cpu_architecture": [[<stat_data>], ...]
    },
    "crypto_material":{
-      "crypto_material":[[<stat_data>], ...]
+      "crypto_material": [[<stat_data>], ...]
    },
    "elf_executable":{
-      "executable_stats":[[<stat_data>], ...]
+      "executable_stats": [[<stat_data>], ...]
    },
    "file_type":{
-      "file_types":[[<stat_data>], ...],
-      "firmware_container":[[<stat_data>], ...]
+      "file_types": [[<stat_data>], ...],
+      "firmware_container": [[<stat_data>], ...]
    },
    "firmware_meta":{
-      "device_class":[[<stat_data>], ...],
-      "vendor":[[<stat_data>], ...]
+      "device_class": [[<stat_data>], ...],
+      "vendor": [[<stat_data>], ...]
    },
    "general":{
-      "average_file_size":"<float>",
-      "average_firmware_size":"<float>",
-      "benchmark":"<float>",
-      "creation_time":"<float>",
-      "number_of_firmwares":"<int>",
-      "number_of_unique_files":"<int>",
-      "total_file_size":"<int>",
-      "total_firmware_size":"<int>"
+      "average_file_size": <float>,
+      "average_firmware_size": <float>,
+      "benchmark": <float>,
+      "creation_time": <float>,
+      "number_of_firmwares": <int>,
+      "number_of_unique_files": <int>,
+      "total_file_size": <int>,
+      "total_firmware_size": <int>
    },
    "ips_and_uris":{
-      "ips_v4":[[<stat_data>], ...],
-      "ips_v6":[[<stat_data>], ...],
-      "uris":[[<stat_data>], ...]
+      "ips_v4": [[<stat_data>], ...],
+      "ips_v6": [[<stat_data>], ...],
+      "uris": [[<stat_data>], ...]
    },
    "known_vulnerabilities":{
-      "known_vulnerabilities":[[<stat_data>], ...]
+      "known_vulnerabilities": [[<stat_data>], ...]
    },
    "malware":{
-      "malware":[[<stat_data>], ...]
+      "malware": [[<stat_data>], ...]
    },
    "release_date":{
-      "date_histogram_data":[[<stat_data>], ...]
+      "date_histogram_data": [[<stat_data>], ...]
    },
    "software_components":{
-      "software_components":[[<stat_data>], ...]
+      "software_components": [[<stat_data>], ...]
    },
    "unpacking":{
-      "average_packed_entropy":"<float>",
-      "average_unpacked_entropy":"<float>",
-      "data_loss_file_types":[[<stat_data>], ...],
-      "overall_data_loss_ratio":"<float>",
-      "overall_unpack_ratio":"<float>",
-      "packed_file_types":[[<stat_data>], ...],
-      "used_unpackers":[[<stat_data>], ...]
+      "average_packed_entropy": <float>,
+      "average_unpacked_entropy": <float>,
+      "data_loss_file_types": [[<stat_data>], ...],
+      "overall_data_loss_ratio": <float>,
+      "overall_unpack_ratio": <float>,
+      "packed_file_types": [[<stat_data>], ...],
+      "used_unpackers": [[<stat_data>], ...]
    }
 }
 ```
-```
 
-#### Curl Sample
+
+**Curl Sample:** (All Available Statistics)
 ```bash
 curl -X GET 127.0.0.1:5000/rest/statistics
+```
+The optional parameter `stat_name` can be used to retrieve only a specifically chosen statistic, as shown in the example below. 
+
+If a single statistic is requested, the result is of the form:
+
+```python
+{
+   "architecture":{
+      "cpu_architecture": [[<stat_data>], ...]
+   }
+}
+```
+
+**Curl Sample:** (Single Statistic)
+```bash
+curl -X GET 127.0.0.1:5000/rest/statistics/architecture
 ```
 
 
