@@ -340,7 +340,7 @@ Retrieves the statistics from the database as raw JSON data.
 To list all the available statistics in the database access `/rest/statistics`.  
 The optional parameter `stats_name` can be used to only retrieve a specifically chosen statistic.  
 
-The response is of the form::
+The response is of the form:
 
 ```python
 {
