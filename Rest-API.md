@@ -50,7 +50,7 @@ Upload a firmware and query the firmware database.
 ### PUT
 
 :warning: From version 2.5 there is a new field "device_part".  
-Post without further parameters. The HTTP body shall contain a json document of the following structure:
+Post without further parameters. The HTTP body must contain a json document of the following structure:
 
 ```python
 {
@@ -206,11 +206,11 @@ curl 'http://localhost:5000/rest/file_object?limit=100' -G --data-urlencode 'que
 
 ## /rest/compare[/\<compare\_id\>]
 
-Issue compares and retrieve compare results.
+Issue comparisons and retrieve comparison results.
 
 ### PUT
 
-Start the comparison of a given list of uids. The _uid\_list_ shall contain uids of already analysed FileObjects or Firmware objects. The body then contains a json document of the following structure:
+Start the comparison of a given list of uids. The _uid\_list_ must contain uids of already analysed FileObjects or Firmware objects. The body then contains a json document of the following structure:
 
 ```python
 {
@@ -234,7 +234,7 @@ The response will contain a _status_ field among others. If the status is 1 an _
 
 ### GET
 
-A compare result can be requested by GET request on the /rest/compare/\<compare_id\> endpoint, by providing a semicolon separated list of uids as compare\_id (see example below). The response will contain a json_document with the compare result, along with the fields _status_, _timestamp_, _request\_resource_ and _request_ as meta data.
+A comparison result can be requested by GET request on the /rest/compare/\<compare_id\> endpoint, by providing a semicolon separated list of uids as compare\_id (see example below). The response will contain a json_document with the comparison result, along with the fields _status_, _timestamp_, _request\_resource_ and _request_ as meta data.
 
 **Curl Sample:** (PUT)
 ```bash
