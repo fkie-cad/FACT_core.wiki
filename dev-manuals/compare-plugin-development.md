@@ -1,6 +1,7 @@
 # Compare Plug-in Development
 
-There are many different aspects of Firmware that can be compared. Therefore FAF provides a compare plug-in system, so that it is easy to extend the comparison.
+There are many different aspects of Firmware that can be compared. 
+Therefore, FACT provides a compare plug-in system, so that it is easy to extend the comparison.
 
 ## Write a Compare Plug-in
 FACT detects plug-ins automatically as long as they are stored in *src/plugins/compare*. 
@@ -9,7 +10,11 @@ A plug-in consists of folders and files following the following template.
 ```
 .
 ├── __init__.py
-├── install.sh [OPTIONAL]
+├── install.py [OPTIONAL]
+├── apt-pkgs-runtime.txt [OPTIONAL]
+├── apt-pkgs-build.txt [OPTIONAL]
+├── dnf-pkgs-runtime.txt [OPTIONAL]
+├── dnf-pkgs-build.txt [OPTIONAL]
 ├── code
 │   ├── __init__.py
 │   └── PLUGIN_NAME.py
@@ -25,31 +30,12 @@ A plug-in consists of folders and files following the following template.
 ```
 Each file is described below.
 
-### ./install.sh
-*install.sh* is an optional file that can provide additional bash code that should be run on install.
-*install.sh* is automatically triggered by FACT's installation script.
-
-A basic install.sh shall look like this.
-```sh
-#!/usr/bin/env bash
-
-# change cwd to current file's directory
-cd "$( dirname "${BASH_SOURCE[0]}" )" 
-
-echo "------------------------------------"
-echo "       SOME MEANINGFUL TITLE        "
-echo "------------------------------------"
-
-[YOUR CODE HERE]
-	
-exit 0
-
-```
-:exclamation: **Do not forget the "exit 0" at the end!** If you miss it and something goes wrong, the installer will end-up in an infinite loop!
+### ./install.py
+The same as for [analysis plugins](analysis-plugin-development).
 
 ### ./code/PLUGIN_NAME.py
 This is the actual plug-in code.
-You should use the following self explanatory template to write your plug-in.
+You should use the following self-explanatory template to write your plug-in.
 ```python
 from compare.PluginBase import CompareBasePlugin
 
@@ -104,8 +90,8 @@ You can click this integer to display the whole list.
 Your plug-in's configuration (if any) should be done in *src/config/main.cfg*  in  a section named as your plug-in.
 You can access it via  "self.config".
 
-:no_entry_sign: **Caution**: Keys in the result dict must be strings. Otherwise they cannot be stored in Mongo!  
-:no_entry_sign: **Caution**: Value must not be sets. Otherwise they cannot be stored in Mongo!
+:no_entry_sign: **Caution**: Keys in the result dict must be strings. Otherwise, they cannot be stored in Mongo!  
+:no_entry_sign: **Caution**: Value must not be sets. Otherwise, they cannot be stored in Mongo!
 
 :thumbsup: **Hint:** Have a look at *src.helperFunctions.compare_sets*. You might find some useful methods simplifying the comparison of lists.
 
@@ -152,12 +138,12 @@ class TestComparePluginFileCoverage(ComparePluginTest):
         In most cases it is sufficient to copy this function.
         """
  
-        # setup some config here if nedded
+        # setup some config here if needed
         # self.config = ConfigParser()
  
         return ComparePlugin(self, config=self.config)
  
-    def test_YOUR_FIRST_TEST(self)
+    def test_YOUR_FIRST_TEST(self):
         '''
         An initialized plugin instance is available at self.c_plugin
         '''
@@ -178,4 +164,4 @@ TEST_DATA_DIR = os.path.join(get_dir_of_file(__file__), 'data')
 ### ./view/PLUGIN_NAME.html
 This optional file can can contain a customized view utilizing [Jinja2](http://jinja.pocoo.org/docs/2.9/) template features.
 In general a standard template is used to show the results of an analysis.
-This standard view just generates a table from the result dictonary including all entries. 
+This standard view just generates a table from the result dictionary including all entries. 

@@ -19,7 +19,11 @@ A plug-in consists of folders and files following the following template.
 ```
 .
 ├── __init__.py
-├── install.sh [OPTIONAL]
+├── install.py [OPTIONAL]
+├── apt-pkgs-runtime.txt [OPTIONAL]
+├── apt-pkgs-build.txt [OPTIONAL]
+├── dnf-pkgs-runtime.txt [OPTIONAL]
+├── dnf-pkgs-build.txt [OPTIONAL]
 ├── code
 │   ├── __init__.py
 │   └── PLUGIN_NAME.py
@@ -31,36 +35,55 @@ A plug-in consists of folders and files following the following template.
 │   ├── test_PLUGIN_NAME.py
 │   └── data
 │       └── SOME DATA FILES TO TEST
-└── view 
+└── view
     └── PLUGIN_NAME.html [OPTIONAL]
 ```
 With only the `__init__.py` files and the `code/PLUGIN_NAME.py` being mandatory for the plugin to work, let's have a quick look on the other files:
 
-### ./install.sh
-*install.sh* when provided is automatically triggered by FACT's installation script. :warning: note that execution permission has to be given to the script.
-*install.sh* can then be used to add all necessary dependencies for your plugin. This can range from installing python packages, compiling github projects to building docker containers.
+### ./install.py
+*install.py* when provided is automatically triggered by FACT's installation script.
 
-A basic install.sh shall look like this.
-```sh
-#!/usr/bin/env bash
+Put your dependencies in the {apt,dnf}-pkgs-{build,runtime}.txt files for debian/fedora packages needed for building/installing your plugin.
 
-# change cwd to current file's directory
-cd "$( dirname "${BASH_SOURCE[0]}" )" || exit 1 
+A basic install.py shall look like this.
+```python
+#!/usr/bin/env python3
 
-echo "------------------------------------"
-echo "       SOME MEANINGFUL TITLE        "
-echo "------------------------------------"
+import logging
+from pathlib import Path
 
-[YOUR CODE HERE]
-	
-exit 0
+try:
+    from plugins.installer import AbstractPluginInstaller
+    from helperFunctions.install import check_distribution
+except ImportError:
+    import sys
+    SRC_PATH = Path(__file__).absolute().parent.parent.parent.parent
+    sys.path.append(str(SRC_PATH))
+
+    from plugins.installer import AbstractPluginInstaller
+    from helperFunctions.install import check_distribution
+
+
+class YourInstaller(AbstractPluginInstaller):
+    base_path = Path(__file__).resolve().parent
+    # Insert your code here by overwriting functions of AbstractPluginInstaller
+
+
+# Alias for generic use
+Installer = YourInstaller
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    distribution = check_distribution()
+    installer = Installer(distribution)
+    installer.install()
+
 ```
-:exclamation: **Do not forget the "exit 0" at the end!** If you miss it and something goes wrong, the installer will end-up in an infinite loop! The cd at the start makes shure you are in the plugin directory.
 
 ### ./view/PLUGIN_NAME.html
 This optional file can can contain a customized view utilizing [Jinja2](http://jinja.pocoo.org/docs/2.9/) template features.
 In general a standard template is used to show the results of an analysis.
-This standard view just generates a table from the result dictonary including all entries.
+This standard view just generates a table from the result dictionary including all entries.
 :warning: Due to the internal FACT processing, this directory should not contain more than one file. That means you cannot add dependencies, like .js or .css files to your view.
 
 ---
@@ -69,17 +92,17 @@ This standard view just generates a table from the result dictonary including al
 
 ## 1. Write general analysis plugin
 
-Plugins may implement completly genuine analysis techniques, use available python libraries or merely wrap existing third party code.
+Plugins may implement completely genuine analysis techniques, use available python libraries or merely wrap existing third party code.
 As input a plugin is presented with a FileObject.
 During analysis a plugin result should be added to that object.
-Finally the object is returned again.
+Finally, the object is returned again.
 The relevant parts of the FileObject class (`processed_analysis` and `binary`) are described in the comments inside the code template.
 
 Let's have a look on the plugin template:
 
 ### ./code/PLUGIN_NAME.py
 This is the actual plug-in code.
-The following should mostly be self explanatory and can be used to write your own plug-in.
+The following should mostly be self-explanatory and can be used to write your own plug-in.
 ```python
 from analysis.PluginBase import AnalysisBasePlugin
  
@@ -114,7 +137,7 @@ class AnalysisPlugin(AnalysisBasePlugin):
 
         File's binary is available via "file_object.binary".
         File's local storage path is available via "file_object.file_path".
-        Results of other plug-ins can be accesd via "file_object.processed_analysis['PLUGIN_NAME']".
+        Results of other plug-ins can be accessed via "file_object.processed_analysis['PLUGIN_NAME']".
         Do not forget to add these plug-ins to "DEPENDENCIES".
         '''
         return file_object
@@ -153,7 +176,7 @@ You can use the following code to get the absolute path of the internal director
 from pathlib import Path
 import sys
 
-INTERAL_DIRECTORY = sys.path.append(str(Path(__file__).parent.parent / 'internal'))
+INTERNAL_DIRECTORY = sys.path.append(str(Path(__file__).parent.parent / 'internal'))
 sys.path.append(INTERNAL_DIRECTORY)
 ```
 The last line is used to add the internal directory to your python path.
@@ -210,10 +233,10 @@ TEST_DATA_DIR = Path(__file__).parent / 'data'
 
 ## 2. Write yara-based analysis plugin
 A lot of analysis is based on simple pattern matching.
-Therefore FACT provides a special "YaraBasePlugin" utilizing the [Yara](http://virustotal.github.io/yara/) pattern matching system. 
+Therefore, FACT provides a special "YaraBasePlugin" utilizing the [Yara](http://virustotal.github.io/yara/) pattern matching system. 
 
 Yara-based plugins are quite easy to create once you have signature files:
-1. Store your Yara rule files to the signatures directory (as seen in [0](#0-Introduction))
+1. Store your Yara rule files to the signature directory (as seen in [0](#0-Introduction))
 2. Customize the following plug-in template instead of the original template shown in [1](#1-Write-general-analysis-plugin)
 
 ```python
@@ -256,7 +279,7 @@ from helperFunctions.tag import TagColor
         )
 # [...]
 ```
-The analysis base plugin implements the `add_analysis_tag` method so you can use it with `self`.
-The propagate flag controls if the tag should be shown in the outer container as well.
+The analysis base plugin implements the `add_analysis_tag` method, so you can use it with `self`.
+The flag `propagate` controls if the tag should be shown in the outer container as well.
 For very significant information this might be useful.
 `TagColor` is an enum style class that contains the values *GRAY*, *BLUE*, *GREEN*, *LIGHT_BLUE*, *ORANGE* and *RED*.
