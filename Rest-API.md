@@ -36,8 +36,9 @@ Successful messages will basically look the same, aside from `status` being `0` 
 ## Endpoints
 1. [Firmware](#restfirmwareuid)
 2. [FileObject](#restfile_objectuid)
-3. [Compare](#restcomparecompare_id)
-4. [Binary](#restbinaryuid)
+3. [Analysis](#restanalysisuidplugin)
+4. [Compare](#restcomparecompare_id)
+5. [Binary](#restbinaryuid)
 6. [Binary Search](#restbinary_searchsearch_id)
 7. [Statistics](#reststatisticsstat_name)
 8. [System Status](#reststatus)
@@ -203,6 +204,48 @@ For explanation of the parameters see the documentation above. The supported par
 curl 'http://localhost:5000/rest/file_object?limit=100' -G --data-urlencode 'query={"size": 512}' -X GET
 ```
 
+## /rest/analysis/\<uid>/\<plugin>
+
+Retrieve analysis results.
+
+### GET
+
+If you only want to retrieve the analysis result of a single analysis plugin for a specific file, you can do so by using this endpoint.
+All you need to do is provide the `UID` of the file and the name of the plugin.
+
+**Curl Sample:**
+```bash
+curl -X GET 'http://localhost:5000/rest/analysis/366356382e9e2131cdcc8074fe7bc70d1960e899438dd1fc34cbf0d0549796f1_430168/file_type'
+```
+
+Responses will contain the result of the analysis plugin, e.g.
+
+```json
+{
+  "analysis": {
+    "analysis_date": 1658148948.0259001,
+    "plugin_version": "1.0",
+    "result": {
+      "full": "ELF 32-bit MSB executable, MIPS, MIPS32 rel2 version 1 (SYSV), dynamically linked, interpreter /lib/ld-uClibc.so.0, stripped",
+      "mime": "application/x-executable"
+    },
+    "summary": [
+      "application/x-executable"
+    ],
+    "system_version": null,
+    "tags": {}
+  },
+  "request": {
+    "plugin": "file_type",
+    "uid": "366356382e9e2131cdcc8074fe7bc70d1960e899438dd1fc34cbf0d0549796f1_430168"
+  },
+  "request_resource": "/rest/analysis",
+  "status": 0,
+  "timestamp": 1708331655
+}
+```
+
+In case the analysis can't be retrieved (e.g. when the plugin did not run for this file), the response will contain a field `"error_message"`.
 
 ## /rest/compare[/\<compare\_id\>]
 
