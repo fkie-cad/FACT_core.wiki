@@ -12,6 +12,7 @@
 - [Troubleshooting](https://github.com/fkie-cad/FACT_core/wiki/troubleshooting-installation)
 - [Authentication](https://github.com/fkie-cad/FACT_core/wiki/Authentication)
 - [radare2 Integration](https://github.com/fkie-cad/FACT_core/wiki/radare-integration)
+- [Upgrading the PostgreSQL Database](https://github.com/fkie-cad/FACT_core/wiki/Upgrading-the-PostgreSQL-Database)
 
 
 ### Development
