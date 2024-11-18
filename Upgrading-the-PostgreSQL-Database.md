@@ -59,3 +59,12 @@ sudo apt remove -y postgresql-14
 ```
 
 For more information, please refer to the [official PostgreSQL docs](https://www.postgresql.org/docs/current/upgrading.html).
+
+Optionally, you can now also set the port of your new postgres version back to the standard port 5432 by editing the file `postgresql.conf`:
+
+```shell
+sudo nano /etc/postgresql/17/main/postgresql.conf 
+# find the line with `PORT = ...` and change it to 5432
+# then restart postgres
+sudo service postgresql restart
+```
