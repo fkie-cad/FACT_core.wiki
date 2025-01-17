@@ -88,7 +88,7 @@ In case of an error, the _uid_ will not be present, instead an _error\_message_ 
 curl http://localhost:5000/rest/firmware -X PUT -H "Content-Type: application/json" -d '{"vendor": "AVM", "device_class": "Router", "file_name": "rest_test.txt", "requested_analysis_systems": ["file_type", "file_hashes"], "binary": "dGVzdDEyMzQgdGhpcyBpcyBzb21lIHRlc3QgZmlsZQ==", "device_name": "rest_test", "firmware_version": "1", "release_date": "2011-01-01", "tags": "tag1,tag2"}'
 ```
 
-**Firmware analysis update**
+#### Firmware analysis update
 
 You can use this endpoint with PUT to update your firmware analysis. 
 By using the following parameter, the listed analysis plugins are updated or added for all files in the database:
