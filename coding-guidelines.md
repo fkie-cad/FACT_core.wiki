@@ -1,6 +1,5 @@
 # Coding Guidelines
 
-* Do not use features above **Python 3.5**
 * [PEP8](https://www.python.org/dev/peps/pep-0008/) code style shall be used.
   * Exception: Lines may be as long as needed (--ignore=E501)
 * We use pytest for testing. Please use the following pytest config:
